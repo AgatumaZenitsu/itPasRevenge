@@ -1,0 +1,1981 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Iパス道場">
+  <meta name="theme-color" content="#58CC02">
+  <meta name="format-detection" content="telephone=no">
+  <link id="apple-touch-icon" rel="apple-touch-icon" sizes="180x180" href="">
+  <link id="app-favicon" rel="icon" type="image/svg+xml" href="">
+  <link id="app-manifest" rel="manifest" href="">
+  <title>Iパス リベンジ道場（545点→650点+）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #58CC02;
+      --green-dark: #46A302;
+      --blue: #1CB0F6;
+      --blue-dark: #1899D6;
+      --orange: #FF9600;
+      --orange-dark: #E08600;
+      --red: #FF4B4B;
+      --red-dark: #D33131;
+      --yellow: #FFC800;
+      --yellow-dark: #E5A800;
+      --bg: #F7F9FC;
+      --border: #E5E7EB;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #E2E8F0;
+      font-family: 'M PLUS Rounded 1c', 'Noto Sans JP', sans-serif;
+      color: #1F2937;
+      overflow-x: hidden;
+      min-height: 100dvh;
+      overscroll-behavior-y: none;
+    }
+
+    /* スマホサイズ中央配置コンテナ */
+    .app-shell {
+      max-width: 480px;
+      width: 100%;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background-color: var(--bg);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.12);
+    }
+
+    @media (max-width: 480px) {
+      html, body {
+        background-color: var(--bg);
+      }
+      .app-shell {
+        box-shadow: none;
+      }
+    }
+
+    /* Safe Area 対応ヘッダー */
+    .safe-header {
+      padding-top: calc(10px + env(safe-area-inset-top, 0px));
+    }
+
+    /* Duolingo風 立体ボタン */
+    .duo-btn {
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
+      user-select: none;
+      cursor: pointer;
+    }
+    .duo-btn:active:not(:disabled) {
+      transform: translateY(3px);
+    }
+
+    .duo-btn-green {
+      background-color: var(--green);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--green-dark);
+    }
+    .duo-btn-green:active:not(:disabled) {
+      box-shadow: 0 1px 0 var(--green-dark);
+    }
+
+    .duo-btn-blue {
+      background-color: var(--blue);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--blue-dark);
+    }
+    .duo-btn-blue:active:not(:disabled) {
+      box-shadow: 0 1px 0 var(--blue-dark);
+    }
+
+    .duo-btn-orange {
+      background-color: var(--orange);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--orange-dark);
+    }
+    .duo-btn-orange:active:not(:disabled) {
+      box-shadow: 0 1px 0 var(--orange-dark);
+    }
+
+    .duo-btn-white {
+      background-color: #fff;
+      color: #374151;
+      border: 2px solid #E5E7EB;
+      box-shadow: 0 3px 0 #E5E7EB;
+    }
+    .duo-btn-white:active:not(:disabled) {
+      box-shadow: 0 0 0 #E5E7EB;
+    }
+
+    /* 4択ボタン */
+    .choice-btn {
+      min-height: 54px;
+      background-color: #fff;
+      border: 2px solid #E5E7EB;
+      box-shadow: 0 3px 0 #E5E7EB;
+      border-radius: 16px;
+      transition: all 0.12s ease;
+      text-align: left;
+    }
+    .choice-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #E5E7EB;
+    }
+    .choice-btn.is-correct {
+      background-color: #EAFFD6;
+      border-color: var(--green);
+      box-shadow: 0 3px 0 var(--green-dark);
+      color: #166534;
+    }
+    .choice-btn.is-wrong {
+      background-color: #FFE5E5;
+      border-color: var(--red);
+      box-shadow: 0 3px 0 var(--red-dark);
+      color: #991B1B;
+    }
+    .choice-btn.is-dimmed {
+      opacity: 0.55;
+    }
+
+    /* マーカーハイライト（第1段階ヒント） */
+    .hint-mark {
+      background: linear-gradient(transparent 20%, #FEF08A 20%, #FEF08A 95%, transparent 95%);
+      font-weight: 800;
+      padding: 0 2px;
+      border-radius: 4px;
+      color: #1F2937;
+    }
+
+    /* スライドアップツールパネル */
+    .tool-drawer {
+      position: fixed;
+      bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%) translateY(120%);
+      width: 100%;
+      max-width: 480px;
+      background: #FFFFFF;
+      border-top: 2px solid #E5E7EB;
+      border-radius: 22px 22px 0 0;
+      box-shadow: 0 -8px 25px rgba(0, 0, 0, 0.14);
+      z-index: 40;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      max-height: 58dvh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    }
+    .tool-drawer.open {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* 下部固定ツールバー */
+    .bottom-toolbar {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      min-height: 64px;
+      background: #FFFFFF;
+      border-top: 2px solid #E5E7EB;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      padding: 6px 8px calc(10px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* 手書きキャンバス */
+    #draw-canvas {
+      touch-action: none;
+      width: 100%;
+      height: 170px;
+      background-color: #FAFAFA;
+      background-image: radial-gradient(#E5E7EB 1px, transparent 1px);
+      background-size: 16px 16px;
+      border: 2px solid #E5E7EB;
+      border-radius: 14px;
+      display: block;
+      cursor: crosshair;
+    }
+
+    /* 電卓ボタン */
+    .calc-key {
+      height: 44px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      cursor: pointer;
+      transition: transform 0.06s ease;
+    }
+    .calc-key:active {
+      transform: scale(0.94);
+    }
+
+    /* スクロールバー非表示（タブ用） */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* トースト通知 */
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: #1F2937;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* アニメーション */
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="app">
+    <!-- トースト通知 -->
+    <div id="toast" class="toast">通知</div>
+
+    <!-- iPhone装備・アイコン確認モーダル -->
+    <div id="pwa-modal" class="hidden fixed inset-0 z-[120] bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="bg-white w-full max-w-[380px] rounded-3xl border-2 border-gray-200 p-5 shadow-2xl animate-pop">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-base font-extrabold text-gray-800 flex items-center gap-1.5">
+            <span>📲</span> iPhoneホーム画面に装備
+          </h2>
+          <button id="close-pwa-modal" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 font-extrabold text-sm flex items-center justify-center">✕</button>
+        </div>
+
+        <!-- アイコンプレビュー -->
+        <div class="flex flex-col items-center bg-gray-50 rounded-2xl p-4 border border-gray-200 mb-3">
+          <img id="pwa-icon-preview" alt="アプリアイコン" class="w-20 h-20 rounded-[18px] shadow-md mb-2 border border-gray-200" />
+          <div class="text-xs font-extrabold text-gray-800">Iパス道場</div>
+          <div class="text-[11px] font-bold text-gray-500 mt-0.5">専用アイコン（180×180 PNG）</div>
+        </div>
+
+        <!-- 現在の起動モード判定 -->
+        <div id="pwa-status-box" class="rounded-xl p-3 text-xs font-bold leading-relaxed mb-3 border"></div>
+
+        <!-- 手順ガイド -->
+        <ol class="text-xs text-gray-700 font-medium space-y-1.5 mb-4 bg-green-50/70 border border-green-200 rounded-xl p-3">
+          <li><strong>1.</strong> Safariの画面下にある<strong>共有ボタン（□↑）</strong>をタップ</li>
+          <li><strong>2.</strong> 下へスクロールして<strong>「ホーム画面に追加」</strong>を選択</li>
+          <li><strong>3.</strong> 右上の<strong>「追加」</strong>を押せば、全画面アプリとして起動！</li>
+        </ol>
+
+        <!-- PNGダウンロード（GitHub Pages静的設置用） -->
+        <button id="download-icon-btn" class="w-full duo-btn duo-btn-blue py-3 rounded-xl text-xs font-extrabold mb-2">
+          ⬇️ apple-touch-icon.png（180×180）をダウンロード
+        </button>
+        <p class="text-[10px] text-gray-500 text-center leading-snug">
+          ※ GitHub Pages等に設置する場合、同じフォルダにこのPNGを置くとさらに確実にアイコンが表示されます。
+        </p>
+      </div>
+    </div>
+
+    <!-- 上部ヘッダー -->
+    <header class="safe-header bg-white border-b-2 border-gray-200 px-3 pb-2 sticky top-0 z-30">
+      <div class="flex items-center justify-between gap-1.5 mb-2">
+        <div class="flex items-center gap-1.5 min-w-0">
+          <span class="text-lg">🥋</span>
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-gray-800 truncate">Iパス リベンジ道場</h1>
+          <span class="shrink-0 text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-green-100 text-green-700 border border-green-300">650+</span>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <div class="flex items-center gap-0.5 bg-orange-50 border border-orange-200 px-2 py-0.5 rounded-full" title="連続正解ストリーク">
+            <span class="text-xs">🔥</span>
+            <span id="streak-count" class="text-xs font-extrabold text-orange-600">0</span>
+          </div>
+          <button id="sound-toggle-btn" class="w-8 h-8 rounded-full bg-gray-100 border border-gray-200 flex items-center justify-center text-sm active:scale-95 transition" title="効果音 ON/OFF" aria-label="効果音切替">
+            🔊
+          </button>
+          <button id="open-pwa-modal" class="w-8 h-8 rounded-full bg-sky-50 border border-sky-200 flex items-center justify-center text-sm active:scale-95 transition" title="iPhone装備・アイコン確認" aria-label="iPhone装備ガイド">
+            📲
+          </button>
+        </div>
+      </div>
+
+      <!-- モード切替タブ -->
+      <nav class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="mode-tabs" aria-label="出題モード">
+        <button data-mode="all" class="mode-tab shrink-0 px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 transition-colors">全10問</button>
+        <button data-mode="confusion" class="mode-tab shrink-0 px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 transition-colors">混同撲滅(4)</button>
+        <button data-mode="calc" class="mode-tab shrink-0 px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 transition-colors">計算特化(3)</button>
+        <button data-mode="intent" class="mode-tab shrink-0 px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 transition-colors">作問意図(3)</button>
+        <button data-mode="weak" class="mode-tab shrink-0 px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 transition-colors flex items-center gap-1">
+          <span>苦手復習</span>
+          <span id="weak-count" class="px-1.5 py-0.2 rounded-full bg-rose-500 text-white text-[10px] font-extrabold">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- メインコンテンツエリア -->
+    <main id="main-content" class="flex-1 px-3.5 pt-3 pb-24 transition-all duration-200">
+      <!-- 演習画面 -->
+      <div id="quiz-view">
+        <!-- プログレスバー＆メタ情報 -->
+        <div class="flex items-center gap-2 mb-2.5">
+          <div class="flex-1 h-3.5 bg-gray-200 rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-[#58CC02] rounded-full transition-all duration-300" style="width: 10%"></div>
+          </div>
+          <span id="q-counter" class="text-xs font-extrabold text-gray-500 shrink-0">1 / 10</span>
+        </div>
+
+        <!-- タグ＆迷ったボタン -->
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span id="q-field-tag" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-sky-100 text-sky-700">テクノロジ</span>
+            <span id="q-mode-tag" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-purple-100 text-purple-700">混同撲滅</span>
+            <span id="q-sub-tag" class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-gray-200 text-gray-600">規格</span>
+          </div>
+          <button id="star-toggle-top" class="shrink-0 flex items-center gap-1 text-xs font-extrabold px-2.5 py-1 rounded-xl border-2 border-gray-200 bg-white text-gray-500 transition-colors">
+            <span id="star-icon-top">☆</span>
+            <span>迷った</span>
+          </button>
+        </div>
+
+        <!-- 問題文カード -->
+        <section class="bg-white rounded-2xl border-2 border-gray-200 p-4 mb-3 shadow-sm">
+          <p id="q-text" class="text-[15px] leading-relaxed font-bold text-gray-800"></p>
+
+          <!-- 計算問題専用：解法の型（折りたたみ） -->
+          <div id="calc-formula-wrap" class="hidden mt-3 pt-3 border-t border-dashed border-gray-200">
+            <button id="calc-formula-btn" class="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-extrabold">
+              <span>💡 解法の型を見る（まずここを確認）</span>
+              <span id="calc-formula-arrow">▼</span>
+            </button>
+            <div id="calc-formula-body" class="hidden mt-2 p-3 rounded-xl bg-amber-50/70 border border-amber-200 text-xs leading-relaxed text-amber-950 font-bold space-y-1"></div>
+          </div>
+
+          <!-- 作問意図専用：段階ヒント -->
+          <div id="intent-hint-wrap" class="hidden mt-3 pt-3 border-t border-dashed border-gray-200">
+            <button id="intent-hint-btn" class="w-full duo-btn duo-btn-blue py-2.5 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5">
+              <span>🔍</span>
+              <span id="intent-hint-btn-label">第1段階ヒント：注目キーワードを光らせる</span>
+            </button>
+            <div id="intent-hint-stage2" class="hidden mt-2.5 p-3 rounded-xl bg-sky-50 border-2 border-sky-200 text-xs leading-relaxed text-sky-950 animate-pop">
+              <div class="font-extrabold text-sky-700 mb-1">🎯 第2段階ヒント：作問者の狙い＆消去法</div>
+              <p id="intent-hint-stage2-text" class="font-medium"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4択ボタン -->
+        <div id="choices-container" class="space-y-2.5 mb-4"></div>
+
+        <!-- 回答後のフィードバック＆1問4論点解説 -->
+        <section id="feedback-area" class="hidden animate-pop space-y-3 mb-4">
+          <!-- 正誤バナー -->
+          <div id="feedback-banner" class="rounded-2xl p-3.5 border-2 flex items-start gap-2.5">
+            <span id="feedback-emoji" class="text-2xl shrink-0">🎉</span>
+            <div>
+              <div id="feedback-title" class="text-sm font-extrabold"></div>
+              <div id="feedback-sub" class="text-xs font-bold mt-0.5 opacity-90"></div>
+            </div>
+          </div>
+
+          <!-- 1問4論点解説カード -->
+          <div class="bg-white rounded-2xl border-2 border-gray-200 p-4 space-y-3.5 shadow-sm">
+            <!-- 1. 正解の根拠 -->
+            <div>
+              <h3 class="text-xs font-extrabold text-green-700 flex items-center gap-1 mb-1">
+                <span>✅</span> 正解の根拠
+              </h3>
+              <p id="exp-reason" class="text-xs leading-relaxed text-gray-700 font-medium"></p>
+            </div>
+
+            <!-- 2. 残り3つも同時吸収 -->
+            <div class="pt-2.5 border-t border-gray-100">
+              <h3 class="text-xs font-extrabold text-sky-700 flex items-center gap-1 mb-1.5">
+                <span>📚</span> 残り3つも同時吸収（全選択肢の意味）
+              </h3>
+              <ul id="exp-options" class="space-y-1.5 text-xs leading-relaxed text-gray-700"></ul>
+            </div>
+
+            <!-- 3. 3秒で見分けるコツ -->
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+              <h3 class="text-xs font-extrabold text-amber-800 flex items-center gap-1 mb-1">
+                <span>⚡</span> 3秒で見分けるコツ
+              </h3>
+              <p id="exp-tip" class="text-xs leading-relaxed text-amber-950 font-bold"></p>
+            </div>
+
+            <!-- 4. 作問者の意図（作問意図問題のみ） -->
+            <div id="exp-meta-wrap" class="hidden p-3 rounded-xl bg-purple-50 border border-purple-200">
+              <h3 class="text-xs font-extrabold text-purple-800 flex items-center gap-1 mb-1">
+                <span>🎯</span> 作問者の意図・メタ視点
+              </h3>
+              <p id="exp-meta" class="text-xs leading-relaxed text-purple-950 font-bold"></p>
+            </div>
+          </div>
+
+          <!-- 次へボタン -->
+          <button id="next-btn" class="w-full duo-btn duo-btn-green py-3.5 rounded-2xl text-base font-extrabold tracking-wide">
+            次の問題へ →
+          </button>
+        </section>
+      </div>
+
+      <!-- 苦手リスト空のときの画面 -->
+      <div id="empty-weak-view" class="hidden text-center py-10 px-4 bg-white rounded-2xl border-2 border-gray-200 animate-pop">
+        <div class="text-5xl mb-3">🏆</div>
+        <h2 class="text-lg font-extrabold text-gray-800 mb-1.5">苦手リストは空です！</h2>
+        <p class="text-xs text-gray-600 leading-relaxed mb-5">
+          間違えた問題や「★迷った」を付けた問題が自動的にここへ溜まります。<br>
+          まずは全10問に挑戦して弱点をあぶり出しましょう！
+        </p>
+        <button id="go-all-btn" class="w-full duo-btn duo-btn-green py-3.5 rounded-2xl text-sm font-extrabold">
+          全10問にチャレンジする
+        </button>
+      </div>
+
+      <!-- 結果画面 -->
+      <div id="result-view" class="hidden space-y-4 animate-pop">
+        <div class="bg-white rounded-2xl border-2 border-gray-200 p-5 text-center shadow-sm">
+          <div id="res-emoji" class="text-5xl mb-2">🎉</div>
+          <h2 id="res-headline" class="text-xl font-extrabold text-gray-800 mb-1">お疲れさまでした！</h2>
+          <p id="res-message" class="text-xs font-bold text-gray-600 mb-4"></p>
+
+          <!-- スコアカード -->
+          <div class="grid grid-cols-3 gap-2 mb-4">
+            <div class="bg-green-50 border border-green-200 rounded-xl p-2.5">
+              <div class="text-[10px] font-extrabold text-green-700">正答率</div>
+              <div id="res-rate" class="text-xl font-extrabold text-green-600">0%</div>
+            </div>
+            <div class="bg-sky-50 border border-sky-200 rounded-xl p-2.5">
+              <div class="text-[10px] font-extrabold text-sky-700">正解数</div>
+              <div id="res-score" class="text-xl font-extrabold text-sky-600">0/10</div>
+            </div>
+            <div class="bg-orange-50 border border-orange-200 rounded-xl p-2.5">
+              <div class="text-[10px] font-extrabold text-orange-700">最大連続</div>
+              <div id="res-max-streak" class="text-xl font-extrabold text-orange-600">🔥0</div>
+            </div>
+          </div>
+
+          <!-- 分野別達成度 -->
+          <div class="text-left bg-gray-50 rounded-xl p-3 border border-gray-200">
+            <div class="text-xs font-extrabold text-gray-700 mb-2">📊 分野別スコア</div>
+            <div id="res-breakdown" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- 今日できるようになったこと -->
+        <div class="bg-white rounded-2xl border-2 border-gray-200 p-4 shadow-sm">
+          <h3 class="text-xs font-extrabold text-green-700 mb-2 flex items-center gap-1">
+            <span>✨</span> 今日できるようになったこと（正解した論点）
+          </h3>
+          <ul id="res-mastered" class="space-y-1.5 text-xs text-gray-700 font-bold"></ul>
+        </div>
+
+        <!-- アクションボタン -->
+        <div class="space-y-2.5">
+          <button id="res-revenge-btn" class="hidden w-full duo-btn duo-btn-orange py-3.5 rounded-2xl text-sm font-extrabold">
+            🔥 間違えた問題だけ即リベンジ
+          </button>
+          <button id="res-retry-btn" class="w-full duo-btn duo-btn-green py-3.5 rounded-2xl text-sm font-extrabold">
+            🔄 もう1周する
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- スライドアップツールパネル（電卓 / メモ） -->
+    <div id="tool-drawer" class="tool-drawer" aria-hidden="true">
+      <!-- パネルヘッダー -->
+      <div class="flex items-center justify-between px-4 py-2.5 border-b border-gray-200 shrink-0">
+        <div class="flex items-center gap-2">
+          <span id="drawer-title" class="text-sm font-extrabold text-gray-800">🧮 内蔵電卓</span>
+        </div>
+        <button id="close-drawer-btn" class="px-3 py-1 rounded-lg bg-gray-100 text-xs font-extrabold text-gray-600 active:bg-gray-200">
+          閉じる ✕
+        </button>
+      </div>
+
+      <!-- 電卓コンテンツ -->
+      <div id="calc-panel" class="hidden p-3 overflow-y-auto">
+        <!-- ディスプレイ -->
+        <div class="bg-gray-900 text-white rounded-2xl p-3 mb-2.5">
+          <div class="flex items-center justify-between mb-1">
+            <button id="calc-to-memo-btn" class="text-[11px] font-extrabold bg-sky-500 hover:bg-sky-400 text-white px-2.5 py-1 rounded-lg active:scale-95 transition">
+              📝 メモへ転記
+            </button>
+            <div id="calc-history" class="text-xs text-gray-400 font-mono truncate max-w-[60%] text-right"></div>
+          </div>
+          <div id="calc-display" class="text-right text-3xl font-extrabold font-mono tracking-tight overflow-x-auto no-scrollbar">0</div>
+        </div>
+
+        <!-- キーパッド -->
+        <div class="grid grid-cols-4 gap-2">
+          <button class="calc-key bg-rose-100 text-rose-700" data-calc="C">C</button>
+          <button class="calc-key bg-gray-200 text-gray-700" data-calc="BS">⌫</button>
+          <button class="calc-key bg-gray-200 text-gray-700" data-calc="%">%</button>
+          <button class="calc-key bg-amber-100 text-amber-800 text-xl" data-calc="/">÷</button>
+
+          <button class="calc-key bg-gray-100 text-gray-800" data-calc="7">7</button>
+          <button class="calc-key bg-gray-100 text-gray-800" data-calc="8">8</button>
+          <button class="calc-key bg-gray-100 text-gray-800" data-calc="9">9</button>
+          <button class="calc-key bg-amber-100 text-amber-800 text-xl" data-calc="*">×</button>
+
+          <button class="calc-key bg-gray-100 text-gray-800" data-calc="4">4</button>
+          <button class="calc-key bg-gray-100 text-gray-800" data-calc="5">5</button>
+          <button class="calc-key bg-gray-100 text-gray-800" data-calc="6">6</button>
+          <button class="calc-key bg-amber-100 text-amber-800 text-xl" data-calc="-">−</button>
+
+          <button class="calc-key bg-gray-100 text-gray-800" data-calc="1">1</button>
+          <button class="calc-key bg-gray-100 text-gray-800" data-calc="2">2</button>
+          <button class="calc-key bg-gray-100 text-gray-800" data-calc="3">3</button>
+          <button class="calc-key bg-amber-100 text-amber-800 text-xl" data-calc="+">+</button>
+
+          <button class="calc-key bg-gray-100 text-gray-800" data-calc="0">0</button>
+          <button class="calc-key bg-gray-100 text-gray-800" data-calc="00">00</button>
+          <button class="calc-key bg-gray-100 text-gray-800" data-calc=".">.</button>
+          <button class="calc-key bg-[#58CC02] text-white text-xl" data-calc="=">=</button>
+        </div>
+      </div>
+
+      <!-- メモコンテンツ -->
+      <div id="memo-panel" class="hidden p-3 overflow-y-auto">
+        <!-- 手書き / テキスト 切替タブ -->
+        <div class="flex bg-gray-100 p-1 rounded-xl mb-2.5">
+          <button id="memo-tab-draw" class="flex-1 py-1.5 rounded-lg text-xs font-extrabold bg-white text-gray-800 shadow-sm">✏️ 手書き</button>
+          <button id="memo-tab-text" class="flex-1 py-1.5 rounded-lg text-xs font-extrabold text-gray-500">⌨️ テキスト</button>
+        </div>
+
+        <!-- 手書きエリア -->
+        <div id="memo-draw-area">
+          <div class="flex items-center justify-between gap-1.5 mb-2">
+            <!-- ペン色 -->
+            <div class="flex items-center gap-1.5">
+              <button class="pen-color-btn w-6 h-6 rounded-full bg-gray-900 ring-2 ring-offset-1 ring-sky-500" data-color="#111827" aria-label="黒"></button>
+              <button class="pen-color-btn w-6 h-6 rounded-full bg-blue-600" data-color="#2563EB" aria-label="青"></button>
+              <button class="pen-color-btn w-6 h-6 rounded-full bg-red-600" data-color="#DC2626" aria-label="赤"></button>
+            </div>
+            <!-- 太さ -->
+            <div class="flex items-center gap-1 bg-gray-100 p-0.5 rounded-lg">
+              <button class="pen-size-btn px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-white text-gray-800 shadow-sm" data-size="2.5">細</button>
+              <button class="pen-size-btn px-2 py-0.5 rounded-md text-[11px] font-extrabold text-gray-500" data-size="6">太</button>
+            </div>
+            <!-- Undo / クリア -->
+            <div class="flex items-center gap-1">
+              <button id="canvas-undo-btn" class="px-2.5 py-1 rounded-lg bg-gray-100 text-[11px] font-extrabold text-gray-700 active:bg-gray-200">↩ 戻す</button>
+              <button id="canvas-clear-btn" class="px-2.5 py-1 rounded-lg bg-rose-50 text-[11px] font-extrabold text-rose-600 active:bg-rose-100">全消去</button>
+            </div>
+          </div>
+          <canvas id="draw-canvas"></canvas>
+        </div>
+
+        <!-- テキストメモエリア -->
+        <div id="memo-text-area" class="hidden">
+          <div class="flex items-center justify-between gap-1 mb-2">
+            <div class="flex items-center gap-1 flex-wrap">
+              <button class="sym-btn px-2.5 py-1 rounded-lg bg-gray-100 text-xs font-extrabold text-gray-700 active:bg-gray-200" data-sym="×">×</button>
+              <button class="sym-btn px-2.5 py-1 rounded-lg bg-gray-100 text-xs font-extrabold text-gray-700 active:bg-gray-200" data-sym="÷">÷</button>
+              <button class="sym-btn px-2.5 py-1 rounded-lg bg-gray-100 text-xs font-extrabold text-gray-700 active:bg-gray-200" data-sym="=">=</button>
+              <button class="sym-btn px-2.5 py-1 rounded-lg bg-gray-100 text-xs font-extrabold text-gray-700 active:bg-gray-200" data-sym="%">%</button>
+              <button class="sym-btn px-2.5 py-1 rounded-lg bg-gray-100 text-xs font-extrabold text-gray-700 active:bg-gray-200" data-sym="→">→</button>
+            </div>
+            <button id="text-clear-btn" class="px-2.5 py-1 rounded-lg bg-rose-50 text-[11px] font-extrabold text-rose-600 active:bg-rose-100">消去</button>
+          </div>
+          <textarea id="memo-textarea" rows="6" class="w-full p-3 rounded-xl border-2 border-gray-200 text-sm font-medium text-gray-800 focus:outline-none focus:border-sky-400 resize-none" placeholder="計算の途中式や気づきをメモできます（問題ごとに自動保持されます）"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- 下部固定ツールバー -->
+    <footer class="bottom-toolbar">
+      <button id="tb-calc-btn" class="flex-1 flex flex-col items-center justify-center py-1.5 rounded-xl text-gray-600 font-extrabold transition-colors">
+        <span class="text-lg leading-none mb-0.5">🧮</span>
+        <span class="text-[11px]">電卓</span>
+      </button>
+      <button id="tb-memo-btn" class="flex-1 flex flex-col items-center justify-center py-1.5 rounded-xl text-gray-600 font-extrabold transition-colors">
+        <span class="text-lg leading-none mb-0.5">✏️</span>
+        <span class="text-[11px]">メモ</span>
+      </button>
+      <button id="tb-star-btn" class="flex-1 flex flex-col items-center justify-center py-1.5 rounded-xl text-gray-600 font-extrabold transition-colors">
+        <span id="tb-star-icon" class="text-lg leading-none mb-0.5">☆</span>
+        <span class="text-[11px]">迷った</span>
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 問題データ（IPA最新シラバスVer.6.5準拠 全10問）
+    // =========================================================================
+    const QUESTIONS = [
+      {
+        id: 1,
+        mode: 'confusion',
+        modeLabel: '混同撲滅',
+        field: 'テクノロジ',
+        subTag: '規格',
+        topic: 'ISO/IEC 27017（クラウドセキュリティ）',
+        text: 'クラウドサービスの情報セキュリティ管理策のガイドラインを定めた国際規格はどれか。',
+        choices: [
+          { key: 'ア', text: 'ISO/IEC 27000' },
+          { key: 'イ', text: 'ISO/IEC 27001' },
+          { key: 'ウ', text: 'ISO/IEC 27017' },
+          { key: 'エ', text: 'JIS Q 15001' }
+        ],
+        answer: 2,
+        reason: 'ISO/IEC 27017は、クラウドサービスの提供者および利用者向けに、情報セキュリティ管理策の実施指針（ガイドライン）を定めた国際規格です。',
+        optionsExp: [
+          'ア ISO/IEC 27000：ISMS（情報セキュリティマネジメントシステム）の概要と用語を定義する基本規格。',
+          'イ ISO/IEC 27001：ISMSの要求事項を定め、第三者認証の基準となる規格。',
+          'ウ ISO/IEC 27017：クラウドサービスに特化した情報セキュリティ管理策のガイドライン。',
+          'エ JIS Q 15001：個人情報保護マネジメントシステムの要求事項（プライバシーマークの審査基準）。'
+        ],
+        tip: '「17（イナ→雲の上のクラウド！）」と覚える。27000＝用語集、27001＝認証の本体、15001＝個人情報（Pマーク）！'
+      },
+      {
+        id: 2,
+        mode: 'confusion',
+        modeLabel: '混同撲滅',
+        field: 'ストラテジ',
+        subTag: '規格',
+        topic: 'ISO 30414（人的資本の情報開示）',
+        text: '組織における人的資本（人材育成、エンゲージメント、離職率など）の情報開示に関するガイドラインを定めた国際規格はどれか。',
+        choices: [
+          { key: 'ア', text: 'ISO 14000' },
+          { key: 'イ', text: 'ISO 30414' },
+          { key: 'ウ', text: 'ISO 9001' },
+          { key: 'エ', text: 'ISO 22301' }
+        ],
+        answer: 1,
+        reason: 'ISO 30414は、人的資本（人材育成・エンゲージメント・離職率など）を社内外に報告・開示するための国際ガイドラインです。',
+        optionsExp: [
+          'ア ISO 14000：環境マネジメントシステム（EMS）に関する国際規格群。',
+          'イ ISO 30414：内部及び外部人的資本報告の指針（人的資本の情報開示ガイドライン）。',
+          'ウ ISO 9001：品質マネジメントシステム（QMS）の国際規格。',
+          'エ ISO 22301：事業継続マネジメントシステム（BCMS）の国際規格。'
+        ],
+        tip: '「30414＝みんな（3）を（0）よし（4）いよ（14）！と褒める人的資本」。14000＝環境、9001＝品質、22301＝事業継続（BCP）！'
+      },
+      {
+        id: 3,
+        mode: 'confusion',
+        modeLabel: '混同撲滅',
+        field: 'ストラテジ',
+        subTag: '略語',
+        topic: 'BPR（業務プロセスの抜本的再設計）',
+        text: '既存の組織やビジネスルールを抜本的に見直し、業務プロセスそのものを再設計してコストや品質・スピードを劇的に改善する手法はどれか。',
+        choices: [
+          { key: 'ア', text: 'BPR' },
+          { key: 'イ', text: 'BPO' },
+          { key: 'ウ', text: 'ERP' },
+          { key: 'エ', text: 'MRP' }
+        ],
+        answer: 0,
+        reason: 'BPR（Business Process Re-engineering）は、業務プロセスを根本から見直して再設計（リエンジニアリング）する経営改革手法です。',
+        optionsExp: [
+          'ア BPR：Business Process Re-engineering。業務プロセスを抜本的に見直し再設計すること。',
+          'イ BPO：Business Process Outsourcing。業務プロセスの一部を外部専門企業へ一括委託すること。',
+          'ウ ERP：Enterprise Resource Planning。ヒト・モノ・カネ・情報など全社の経営資源を統合管理する手法・システム。',
+          'エ MRP：Material Requirements Planning。生産計画から必要な資材の量と時期を計算する資材所要量計画。'
+        ],
+        tip: '最後の1文字で見抜く！BP「R」＝Re（再設計・抜本見直し）、BP「O」＝Out（外注）、E＝全社資源、M＝資材（Material）！'
+      },
+      {
+        id: 4,
+        mode: 'confusion',
+        modeLabel: '混同撲滅',
+        field: 'テクノロジ',
+        subTag: '略語',
+        topic: 'S/MIME（メール暗号化・署名）',
+        text: '電子メールの本文の暗号化やディジタル署名の付与を行い、盗聴や改ざん、なりすましを防止するための規格はどれか。',
+        choices: [
+          { key: 'ア', text: 'S/MIME' },
+          { key: 'イ', text: 'TLS' },
+          { key: 'ウ', text: 'PKI' },
+          { key: 'エ', text: 'CRL' }
+        ],
+        answer: 0,
+        reason: 'S/MIME（Secure/Multipurpose Internet Mail Extensions）は、電子メールの本文や添付ファイルを暗号化し、ディジタル署名で改ざん検知・なりすまし防止を行う規格です。',
+        optionsExp: [
+          'ア S/MIME：電子メールに暗号化とディジタル署名を追加するセキュリティ規格。',
+          'イ TLS：Transport Layer Security。HTTPSなどWeb通信の「通信経路」を暗号化するプロトコル。',
+          'ウ PKI：Public Key Infrastructure。認証局（CA）を用いて公開鍵の正当性を保証する公開鍵基盤。',
+          'エ CRL：Certificate Revocation List。有効期限前に失効したディジタル証明書の一覧（失効リスト）。'
+        ],
+        tip: '「MIME＝メール」と即反応！S/MIMEはメール自体を守る、TLSは通信の通り道、PKIは公開鍵の土台、CRLは失効リスト！'
+      },
+      {
+        id: 5,
+        mode: 'calc',
+        modeLabel: '計算特化',
+        field: 'テクノロジ',
+        subTag: '稼働率',
+        topic: '稼働率（MTBF / MTTR）の計算',
+        text: 'あるシステムのMTBF（平均故障間隔）が180時間、MTTR（平均修復時間）が20時間であるとき、このシステムの稼働率はいくらか。',
+        formula: [
+          '① 公式：稼働率 ＝ MTBF ÷ (MTBF ＋ MTTR)',
+          '② MTBF（動いている時間）＝180、MTTR（直している時間）＝20',
+          '③ 電卓で 180 ÷ (180 ＋ 20) を計算すれば完了！'
+        ],
+        choices: [
+          { key: 'ア', text: '0.80' },
+          { key: 'イ', text: '0.88' },
+          { key: 'ウ', text: '0.90' },
+          { key: 'エ', text: '0.95' }
+        ],
+        answer: 2,
+        reason: '稼働率 ＝ MTBF ÷ (MTBF ＋ MTTR) ＝ 180 ÷ (180 ＋ 20) ＝ 180 ÷ 200 ＝ 0.90 です。',
+        optionsExp: [
+          'ア 0.80：200時間から40時間引いたような計算ミス。',
+          'イ 0.88：分母にMTTRを足し忘れて 180 ÷ 200 ではなく別の割合を出した誤り。',
+          'ウ 0.90：正解！全体200時間のうち180時間動いているので 0.90（90%）。',
+          'エ 0.95：190 ÷ 200 と数値を読み違えたひっかけ。'
+        ],
+        tip: 'MTBFの「B＝Between（故障と故障の間＝動いてる）」、MTTRの「R＝Repair（修理中）」。全体の時間のうち「動いている割合」を出すだけ！'
+      },
+      {
+        id: 6,
+        mode: 'calc',
+        modeLabel: '計算特化',
+        field: 'ストラテジ',
+        subTag: '損益分岐点',
+        topic: '損益分岐点売上高の計算',
+        text: 'ある商品の販売単価が1,000円、1個当たりの変動費が600円、月間の固定費が120万円であるとき、損益分岐点売上高は何万円か。',
+        formula: [
+          '① 変動費率 ＝ 変動費600円 ÷ 販売単価1,000円 ＝ 0.6',
+          '② 限界利益率 ＝ 1 − 変動費率 ＝ 0.4',
+          '③ 損益分岐点売上高 ＝ 固定費120万円 ÷ (1 − 変動費率) で一発！'
+        ],
+        choices: [
+          { key: 'ア', text: '200万円' },
+          { key: 'イ', text: '240万円' },
+          { key: 'ウ', text: '300万円' },
+          { key: 'エ', text: '400万円' }
+        ],
+        answer: 2,
+        reason: '変動費率は 600 ÷ 1,000 ＝ 0.6。よって損益分岐点売上高 ＝ 120万円 ÷ (1 − 0.6) ＝ 120万円 ÷ 0.4 ＝ 300万円です。',
+        optionsExp: [
+          'ア 200万円：固定費120万円を変動費率0.6でそのまま割ってしまった定番のひっかけミス！',
+          'イ 240万円：固定費を2倍しただけの誤り。',
+          'ウ 300万円：正解！1個あたり400円の利益が出るので、120万円÷400円＝3,000個×1,000円＝300万円。',
+          'エ 400万円：変動費率の引き算を誤った選択肢。'
+        ],
+        tip: '「固定費 ÷ (1 − 変動費率)」！もしくは「1個あたりの利益（400円）で固定費を割って必要個数を出す」検算も超強力！'
+      },
+      {
+        id: 7,
+        mode: 'calc',
+        modeLabel: '計算特化',
+        field: 'テクノロジ',
+        subTag: 'データ転送時間',
+        topic: 'バイト→ビット変換と転送時間',
+        text: '容量が60Mバイトの画像ファイルを、実効転送速度が24Mビット/秒の回線を使って転送するとき、転送にかかる時間は何秒か。（ただし1バイト＝8ビットとする）',
+        formula: [
+          '① まず単位をビットに揃える → 60Mバイト × 8 ＝ 480Mビット',
+          '② 転送時間(秒) ＝ データ量[bit] ÷ 速度[bit/秒]',
+          '③ 電卓で 480 ÷ 24 を計算すれば完了！'
+        ],
+        choices: [
+          { key: 'ア', text: '2.5秒' },
+          { key: 'イ', text: '10秒' },
+          { key: 'ウ', text: '20秒' },
+          { key: 'エ', text: '40秒' }
+        ],
+        answer: 2,
+        reason: '60Mバイトをビットに変換すると 60 × 8 ＝ 480Mビット。これを実効速度 24Mビット/秒で割ると、480 ÷ 24 ＝ 20秒となります。',
+        optionsExp: [
+          'ア 2.5秒：バイト→ビットの「×8」を忘れて 60 ÷ 24 を計算してしまった最多ミス！',
+          'イ 10秒：×4で計算するなどビット換算の誤り。',
+          'ウ 20秒：正解！(60 × 8) ÷ 24 ＝ 20秒。',
+          'エ 40秒：計算結果を2倍にしてしまった誤り。'
+        ],
+        tip: '問題文に「バイト」と「ビット」が混ざっていたら、反射的に「バイト×8」！これだけで確実に1問取れます！'
+      },
+      {
+        id: 8,
+        mode: 'intent',
+        modeLabel: '作問意図',
+        field: 'テクノロジ',
+        subTag: '最新シラバス',
+        topic: 'RAG（検索拡張生成）',
+        text: '社内規定や最新マニュアルなどの外部データベースから関連情報を検索し、その結果をプロンプトに組み込んで大規模言語モデル（LLM）に回答を生成させることで、ハルシネーション（もっともらしい誤情報）を抑制する技術はどれか。',
+        highlights: ['外部データベースから関連情報を検索', 'プロンプトに組み込んで'],
+        stage2Hint: '「検索（Retrieval）」して回答を補強（Augmented）して生成（Generation）する＝RAG！他の3つは「モデル自体を再学習」「AIへの攻撃」「偽動画・偽音声」なので消去法でも一撃です！',
+        choices: [
+          { key: 'ア', text: 'RAG' },
+          { key: 'イ', text: 'ファインチューニング' },
+          { key: 'ウ', text: 'プロンプトインジェクション' },
+          { key: 'エ', text: 'ディープフェイク' }
+        ],
+        answer: 0,
+        reason: 'RAG（Retrieval-Augmented Generation：検索拡張生成）は、外部データベースから最新・社内情報を検索し、プロンプトに組み込んでLLMに回答させることで、ハルシネーションを抑える技術です。',
+        optionsExp: [
+          'ア RAG：外部情報を検索（Retrieval）してプロンプトに加え、正確な回答を生成する技術。',
+          'イ ファインチューニング：既存AIモデルのパラメータ自体を追加データで再学習・微調整する手法。',
+          'ウ プロンプトインジェクション：悪意ある指示文を入力して、LLMから機密情報を引き出したり誤動作させたりする攻撃。',
+          'エ ディープフェイク：AIを用いて実在の人物の顔や声を精巧に合成した偽の動画・音声。'
+        ],
+        tip: '「外部DBを検索してプロンプトに入れる＝RAG（R＝Retrieval検索）」「モデル自体を再学習＝ファインチューニング」！',
+        meta: '生成AIの超頻出テーマ！作問者は「外部DBから検索」という言葉をヒントとして必ず入れてくれます。攻撃手法（ウ）や偽動画（エ）を先に消せば2択に絞れます。'
+      },
+      {
+        id: 9,
+        mode: 'intent',
+        modeLabel: '作問意図',
+        field: 'ストラテジ',
+        subTag: '業務シナリオ・法務',
+        topic: '準委任契約と請負契約の違い',
+        text: 'A社はB社にシステム開発を依頼するにあたり、「完成した成果物の納入を約束し、契約不適合責任を負う」契約ではなく、「善管注意義務をもって専門的な業務を遂行すること自体を目的とし、成果物の完成責任は負わない」契約を結んだ。この契約形態はどれか。',
+        highlights: ['善管注意義務', '業務を遂行すること自体を目的', '成果物の完成責任は負わない'],
+        stage2Hint: '「〜ではなく、〜である」の対比構造に注目！前半の「完成責任あり＝請負契約」を否定しているので、イは即消去！残りのうち「業務遂行自体が目的（完成責任なし）」は準委任契約です。',
+        choices: [
+          { key: 'ア', text: '準委任契約' },
+          { key: 'イ', text: '請負契約' },
+          { key: 'ウ', text: '労働者派遣契約' },
+          { key: 'エ', text: 'SLA' }
+        ],
+        answer: 0,
+        reason: '準委任契約は、法律行為以外の専門業務（システム開発の要件定義や運用支援など）について、善管注意義務をもって遂行すること自体を目的とし、成果物の完成責任を負わない契約形態です。',
+        optionsExp: [
+          'ア 準委任契約：善管注意義務をもって業務を遂行することが目的。成果物の完成責任は負わない。',
+          'イ 請負契約：仕事の完成（成果物の納入）を約束し、契約不適合責任を負う契約。',
+          'ウ 労働者派遣契約：派遣元が雇用する労働者を派遣先へ送り、派遣先の指揮命令のもとで業務を行わせる契約。',
+          'エ SLA：Service Level Agreement。サービス提供者と利用者の間で合意する品質基準（契約形態ではない）。'
+        ],
+        tip: '「完成責任あり＝請負」「完成責任なし・善管注意義務＝準委任」「指揮命令が発注側＝派遣」！',
+        meta: '問題文に「〇〇ではなく、△△」と書いてあるときは、前半がそのままダミー選択肢（請負契約）の定義になっています。否定語に印をつければ絶対に引っかかりません！'
+      },
+      {
+        id: 10,
+        mode: 'intent',
+        modeLabel: '作問意図',
+        field: 'テクノロジ',
+        subTag: 'セキュリティシナリオ',
+        topic: 'ゼロトラスト（Zero Trust）',
+        text: 'テレワークやクラウド利用の拡大に伴い、「社内ネットワークであっても一切信頼せず、すべてのアクセスに対して都度認証・認可と最小権限の検証を行う」という考え方に基づくセキュリティモデルはどれか。',
+        highlights: ['社内ネットワークであっても一切信頼せず', 'すべてのアクセスに対して都度認証・認可'],
+        stage2Hint: '「一切信頼せず（信頼＝ゼロ）」をそのまま英語にすると Zero Trust（ゼロトラスト）！従来型の「社内は安全（境界防御・DMZ）」と真逆の考え方を選ぶ問題です。',
+        choices: [
+          { key: 'ア', text: 'ゼロトラスト' },
+          { key: 'イ', text: '境界防御モデル' },
+          { key: 'ウ', text: 'ディフェンス・イン・デプス' },
+          { key: 'エ', text: 'DMZ' }
+        ],
+        answer: 0,
+        reason: 'ゼロトラストは、「社内だから安全」という前提を捨て、すべてのアクセスを信頼せず毎回検証・最小権限を適用するセキュリティモデルです。',
+        optionsExp: [
+          'ア ゼロトラスト：社内・社外を問わず一切信頼せず、すべてのアクセスを都度検証するモデル。',
+          'イ 境界防御モデル：社内（安全）と社外（危険）の境界にファイアウォール等を置いて守る従来型モデル。',
+          'ウ ディフェンス・イン・デプス（多層防御）：複数の異なる防御策を重ねて侵入リスクを下げる考え方。',
+          'エ DMZ（非武装地帯）：公開サーバを置くため、社内とインターネットの中間に設ける隔離ネットワーク領域。'
+        ],
+        tip: '「一切信頼しない＝ゼロ（0）＋トラスト（信頼）」！テレワーク・クラウド時代の主役キーワードです。',
+        meta: 'ITパスポートのセキュリティ問題は、問題文の日本語をそのまま直訳すると答えになることが非常に多いです。「一切信頼せず」→「ゼロトラスト」と即座に結びつけましょう！'
+      }
+    ];
+
+    const PRAISE_MESSAGES = [
+      { title: 'ナイス！完璧です！', sub: 'この論点はバッチリ定着していますね！' },
+      { title: 'その調子！お見事！', sub: '合格圏（650点+）へ着実に近づいています！' },
+      { title: 'すばらしい正解！', sub: '本番でもこの調子でサクッと得点できますよ！' },
+      { title: '完璧な判断です！', sub: 'ひっかけに騙されず見抜けましたね！' }
+    ];
+
+    // =========================================================================
+    // 2. アプリケーション状態管理
+    // =========================================================================
+    const STORAGE_KEY_WEAK = 'ipas_dojo_weak_v1';
+    let generatedIconDataUrl = '';
+    let audioCtx = null;
+
+    let state = {
+      mode: 'all',               // 'all' | 'confusion' | 'calc' | 'intent' | 'weak'
+      deck: [],                  // 現在の出題リスト
+      currentIndex: 0,           // 現在の問題インデックス
+      answered: false,           // 現在の問題に回答済みか
+      streak: 0,                 // 現在の連続正解数
+      maxStreak: 0,              // 今セットの最大連続正解数
+      sessionResults: [],        // { qId, field, topic, correct }
+      weakIds: new Set(),        // 苦手リスト（間違えた or ★迷った）
+      soundEnabled: true,        // 効果音ON/OFF
+      hintStage: 0,              // 作問意図のヒント段階 (0, 1, 2)
+      activeDrawer: null,        // null | 'calc' | 'memo'
+      memoTab: 'draw',           // 'draw' | 'text'
+      textMemos: {},             // { [qId]: string }
+      drawStrokes: {}            // { [qId]: Array<Stroke> }
+    };
+
+    // Web Audio API 効果音（軽快なピンポン／ブー）
+    function playFeedbackSound(isCorrect) {
+      if (!state.soundEnabled) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        if (isCorrect) {
+          // ピンポン（2音上昇）
+          [660, 880].forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + i * 0.1);
+            gain.gain.setValueAtTime(0.14, now + i * 0.1);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.18);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + i * 0.1);
+            osc.stop(now + i * 0.1 + 0.19);
+          });
+        } else {
+          // やさしいブー音
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(170, now + 0.22);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.25);
+        }
+      } catch (e) {
+        console.warn('効果音再生エラー:', e);
+      }
+    }
+
+    // =========================================================================
+    // 2.5 専用アプリアイコン（180x180 PNG）＆PWA Manifest 動的生成
+    // =========================================================================
+    function initPWAAssets() {
+      try {
+        // 1. Canvasで180x180の高品質アプリアイコンを描画
+        const c = document.createElement('canvas');
+        c.width = 180;
+        c.height = 180;
+        const g = c.getContext('2d');
+
+        // 鮮やかなDuolingo風グリーン背景グラデーション
+        const grad = g.createLinearGradient(0, 0, 180, 180);
+        grad.addColorStop(0, '#58CC02');
+        grad.addColorStop(1, '#2EB82E');
+        g.fillStyle = grad;
+        g.fillRect(0, 0, 180, 180);
+
+        // 上部の光沢ハイライト
+        const gloss = g.createRadialGradient(90, 20, 10, 90, 40, 130);
+        gloss.addColorStop(0, 'rgba(255,255,255,0.35)');
+        gloss.addColorStop(1, 'rgba(255,255,255,0)');
+        g.fillStyle = gloss;
+        g.fillRect(0, 0, 180, 180);
+
+        // 白い角丸バッジ枠
+        g.fillStyle = 'rgba(255,255,255,0.96)';
+        g.beginPath();
+        g.roundRect(18, 22, 144, 136, 28);
+        g.fill();
+
+        // 上部の王冠モチーフ
+        g.fillStyle = '#FFC800';
+        g.beginPath();
+        g.moveTo(64, 56);
+        g.lineTo(70, 36);
+        g.lineTo(82, 47);
+        g.lineTo(90, 31);
+        g.lineTo(98, 47);
+        g.lineTo(110, 36);
+        g.lineTo(116, 56);
+        g.closePath();
+        g.fill();
+
+        // タイトル「Iパス」
+        g.fillStyle = '#1F2937';
+        g.font = '900 34px "M PLUS Rounded 1c", "Noto Sans JP", sans-serif';
+        g.textAlign = 'center';
+        g.textBaseline = 'middle';
+        g.fillText('Iパス', 90, 94);
+
+        // 合格スコアバッジ「650+」
+        g.fillStyle = '#58CC02';
+        g.beginPath();
+        g.roundRect(42, 114, 96, 30, 15);
+        g.fill();
+
+        g.fillStyle = '#FFFFFF';
+        g.font = '900 20px "M PLUS Rounded 1c", sans-serif';
+        g.fillText('★ 650+', 90, 130);
+
+        generatedIconDataUrl = c.toDataURL('image/png');
+
+        // apple-touch-iconに設定
+        const touchIconLink = document.getElementById('apple-touch-icon');
+        if (touchIconLink) touchIconLink.href = generatedIconDataUrl;
+
+        // モーダル内のプレビュー画像に設定
+        const previewImg = document.getElementById('pwa-icon-preview');
+        if (previewImg) previewImg.src = generatedIconDataUrl;
+
+        // 2. SVG Faviconを動的設定
+        const svgFavicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#58CC02"/><rect x="7" y="8" width="50" height="48" rx="10" fill="#fff"/><text x="32" y="34" font-size="16" font-weight="900" text-anchor="middle" fill="#1F2937" font-family="sans-serif">Iパス</text><rect x="14" y="40" width="36" height="12" rx="6" fill="#58CC02"/><text x="32" y="49" font-size="9" font-weight="900" text-anchor="middle" fill="#fff" font-family="sans-serif">650+</text></svg>`;
+        const favLink = document.getElementById('app-favicon');
+        if (favLink) favLink.href = 'data:image/svg+xml,' + encodeURIComponent(svgFavicon);
+
+        // 3. Blob URLによるWeb App Manifestを動的設定
+        const manifestObj = {
+          name: 'Iパス リベンジ道場',
+          short_name: 'Iパス道場',
+          display: 'standalone',
+          start_url: '.',
+          theme_color: '#58CC02',
+          background_color: '#F7F9FC',
+          icons: [
+            {
+              src: generatedIconDataUrl,
+              sizes: '180x180',
+              type: 'image/png'
+            }
+          ]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        const manifestLink = document.getElementById('app-manifest');
+        if (manifestLink) manifestLink.href = URL.createObjectURL(manifestBlob);
+      } catch (e) {
+        console.warn('PWAアセット生成エラー:', e);
+      }
+    }
+
+    // 装備モーダル制御＆起動モード自動判定
+    function openPWAModal() {
+      const modal = document.getElementById('pwa-modal');
+      const statusBox = document.getElementById('pwa-status-box');
+      const isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+
+      if (isStandalone) {
+        statusBox.className = 'rounded-xl p-3 text-xs font-bold leading-relaxed mb-3 border bg-green-50 border-green-300 text-green-800';
+        statusBox.textContent = '✅ ホーム画面の全画面モードで起動中です！ネイティブアプリと同じように快適に演習できます。';
+      } else {
+        statusBox.className = 'rounded-xl p-3 text-xs font-bold leading-relaxed mb-3 border bg-sky-50 border-sky-200 text-sky-900';
+        statusBox.textContent = '🌐 Safariブラウザで起動中 → 下の手順で「ホーム画面に追加」すると、バーが消えて全画面アプリになります！';
+      }
+      modal.classList.remove('hidden');
+    }
+
+    document.getElementById('open-pwa-modal').addEventListener('click', openPWAModal);
+    document.getElementById('close-pwa-modal').addEventListener('click', () => {
+      document.getElementById('pwa-modal').classList.add('hidden');
+    });
+    document.getElementById('pwa-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'pwa-modal') {
+        document.getElementById('pwa-modal').classList.add('hidden');
+      }
+    });
+
+    document.getElementById('download-icon-btn').addEventListener('click', () => {
+      if (!generatedIconDataUrl) return;
+      const a = document.createElement('a');
+      a.href = generatedIconDataUrl;
+      a.download = 'apple-touch-icon.png';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('⬇️ apple-touch-icon.png を保存しました');
+    });
+
+    // 効果音ON/OFF切替
+    document.getElementById('sound-toggle-btn').addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById('sound-toggle-btn').textContent = state.soundEnabled ? '🔊' : '🔇';
+      showToast(state.soundEnabled ? '🔊 効果音をONにしました' : '🔇 効果音をOFFにしました');
+    });
+
+    // =========================================================================
+    // 3. 永続化・ユーティリティ・クイズ進行制御
+    // =========================================================================
+    function loadWeakIds() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_WEAK);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) {
+            state.weakIds = new Set(arr);
+          }
+        }
+      } catch (e) {
+        console.warn('苦手リスト読込エラー:', e);
+      }
+      updateHeaderBadges();
+    }
+
+    function saveWeakIds() {
+      try {
+        localStorage.setItem(STORAGE_KEY_WEAK, JSON.stringify([...state.weakIds]));
+      } catch (e) {
+        console.warn('苦手リスト保存エラー:', e);
+      }
+      updateHeaderBadges();
+    }
+
+    function updateHeaderBadges() {
+      document.getElementById('streak-count').textContent = state.streak;
+      document.getElementById('weak-count').textContent = state.weakIds.size;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('show');
+      }, 2000);
+    }
+
+    function startMode(mode, customDeck = null) {
+      state.mode = mode;
+      state.currentIndex = 0;
+      state.answered = false;
+      state.maxStreak = 0;
+      state.sessionResults = [];
+      closeDrawer();
+
+      // タブの見た目更新
+      document.querySelectorAll('.mode-tab').forEach(btn => {
+        const isSelected = btn.dataset.mode === mode;
+        const extra = btn.dataset.mode === 'weak' ? ' flex items-center gap-1' : '';
+        if (isSelected) {
+          btn.className = 'mode-tab shrink-0 px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 bg-[#1CB0F6] text-white border-[#1899D6] transition-colors' + extra;
+        } else {
+          btn.className = 'mode-tab shrink-0 px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 bg-white text-gray-600 border-gray-200 transition-colors' + extra;
+        }
+      });
+
+      if (customDeck) {
+        state.deck = customDeck;
+      } else if (mode === 'all') {
+        state.deck = [...QUESTIONS];
+      } else if (mode === 'confusion') {
+        state.deck = QUESTIONS.filter(q => q.mode === 'confusion');
+      } else if (mode === 'calc') {
+        state.deck = QUESTIONS.filter(q => q.mode === 'calc');
+      } else if (mode === 'intent') {
+        state.deck = QUESTIONS.filter(q => q.mode === 'intent');
+      } else if (mode === 'weak') {
+        state.deck = QUESTIONS.filter(q => state.weakIds.has(q.id));
+      }
+
+      document.getElementById('result-view').classList.add('hidden');
+
+      if (state.deck.length === 0) {
+        document.getElementById('quiz-view').classList.add('hidden');
+        document.getElementById('empty-weak-view').classList.remove('hidden');
+        return;
+      }
+
+      document.getElementById('empty-weak-view').classList.add('hidden');
+      document.getElementById('quiz-view').classList.remove('hidden');
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getCurrentQuestion() {
+      return state.deck[state.currentIndex];
+    }
+
+    function renderQuestion() {
+      const q = getCurrentQuestion();
+      if (!q) return;
+
+      state.answered = false;
+      state.hintStage = 0;
+
+      // プログレスバー＆番号
+      const progressPct = ((state.currentIndex + 1) / state.deck.length) * 100;
+      document.getElementById('progress-bar').style.width = `${progressPct}%`;
+      document.getElementById('q-counter').textContent = `${state.currentIndex + 1} / ${state.deck.length}`;
+
+      // タグ
+      const fieldTag = document.getElementById('q-field-tag');
+      fieldTag.textContent = q.field;
+      if (q.field === 'ストラテジ') {
+        fieldTag.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-emerald-100 text-emerald-700';
+      } else if (q.field === 'マネジメント') {
+        fieldTag.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-800';
+      } else {
+        fieldTag.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-sky-100 text-sky-700';
+      }
+
+      const modeTag = document.getElementById('q-mode-tag');
+      modeTag.textContent = q.modeLabel;
+      if (q.mode === 'confusion') {
+        modeTag.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-purple-100 text-purple-700';
+      } else if (q.mode === 'calc') {
+        modeTag.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-orange-100 text-orange-700';
+      } else {
+        modeTag.className = 'text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-indigo-100 text-indigo-700';
+      }
+
+      document.getElementById('q-sub-tag').textContent = q.subTag;
+
+      // ★迷ったボタン同期
+      updateStarUI();
+
+      // 問題文
+      document.getElementById('q-text').textContent = q.text;
+
+      // 計算問題：解法の型
+      const formulaWrap = document.getElementById('calc-formula-wrap');
+      const formulaBody = document.getElementById('calc-formula-body');
+      const formulaArrow = document.getElementById('calc-formula-arrow');
+      if (q.mode === 'calc' && q.formula) {
+        formulaWrap.classList.remove('hidden');
+        formulaBody.classList.add('hidden');
+        formulaArrow.textContent = '▼';
+        formulaBody.innerHTML = q.formula.map(line => `<div>${escapeHtml(line)}</div>`).join('');
+      } else {
+        formulaWrap.classList.add('hidden');
+      }
+
+      // 作問意図：段階ヒント
+      const intentWrap = document.getElementById('intent-hint-wrap');
+      const intentBtn = document.getElementById('intent-hint-btn');
+      const intentLabel = document.getElementById('intent-hint-btn-label');
+      const intentStage2 = document.getElementById('intent-hint-stage2');
+      if (q.mode === 'intent') {
+        intentWrap.classList.remove('hidden');
+        intentBtn.disabled = false;
+        intentBtn.classList.remove('opacity-50');
+        intentLabel.textContent = '第1段階ヒント：注目キーワードを光らせる';
+        intentStage2.classList.add('hidden');
+      } else {
+        intentWrap.classList.add('hidden');
+      }
+
+      // 4択ボタン描画
+      const container = document.getElementById('choices-container');
+      container.innerHTML = '';
+      q.choices.forEach((choice, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'choice-btn w-full px-3.5 py-3 flex items-center gap-3';
+        btn.innerHTML = `
+          <span class="shrink-0 w-7 h-7 rounded-lg bg-gray-100 border border-gray-200 flex items-center justify-center text-xs font-extrabold text-gray-700">${choice.key}</span>
+          <span class="text-sm font-bold text-gray-800 leading-snug">${escapeHtml(choice.text)}</span>
+        `;
+        btn.addEventListener('click', () => handleAnswer(idx));
+        container.appendChild(btn);
+      });
+
+      // 解説エリアを隠す
+      document.getElementById('feedback-area').classList.add('hidden');
+
+      // 問題ごとのメモを同期
+      syncMemoForCurrentQuestion();
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    // 段階ヒント処理
+    document.getElementById('intent-hint-btn').addEventListener('click', () => {
+      const q = getCurrentQuestion();
+      if (!q || q.mode !== 'intent') return;
+
+      if (state.hintStage === 0) {
+        state.hintStage = 1;
+        // 問題文のハイライト適用
+        let html = escapeHtml(q.text);
+        (q.highlights || []).forEach(word => {
+          const escapedWord = escapeHtml(word);
+          html = html.split(escapedWord).join(`<mark class="hint-mark">${escapedWord}</mark>`);
+        });
+        document.getElementById('q-text').innerHTML = html;
+        document.getElementById('intent-hint-btn-label').textContent = '第2段階ヒント：作問者の狙い＆消去法を見る';
+        showToast('💡 注目キーワードをハイライトしました');
+      } else if (state.hintStage === 1) {
+        state.hintStage = 2;
+        document.getElementById('intent-hint-stage2-text').textContent = q.stage2Hint;
+        document.getElementById('intent-hint-stage2').classList.remove('hidden');
+        document.getElementById('intent-hint-btn-label').textContent = 'ヒント表示済み（あとは選ぶだけ！）';
+        const btn = document.getElementById('intent-hint-btn');
+        btn.disabled = true;
+        btn.classList.add('opacity-50');
+      }
+    });
+
+    // 解法の型 折りたたみ
+    document.getElementById('calc-formula-btn').addEventListener('click', () => {
+      const body = document.getElementById('calc-formula-body');
+      const arrow = document.getElementById('calc-formula-arrow');
+      const isHidden = body.classList.toggle('hidden');
+      arrow.textContent = isHidden ? '▼' : '▲';
+    });
+
+    // 回答処理
+    function handleAnswer(selectedIndex) {
+      if (state.answered) return;
+      state.answered = true;
+
+      const q = getCurrentQuestion();
+      const isCorrect = selectedIndex === q.answer;
+
+      // ボタンの見た目更新
+      const buttons = document.querySelectorAll('#choices-container .choice-btn');
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.answer) {
+          btn.classList.add('is-correct');
+        } else if (idx === selectedIndex && !isCorrect) {
+          btn.classList.add('is-wrong');
+        } else {
+          btn.classList.add('is-dimmed');
+        }
+      });
+
+      // ストリーク＆苦手リスト更新
+      playFeedbackSound(isCorrect);
+      if (isCorrect) {
+        state.streak += 1;
+        if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+      } else {
+        state.streak = 0;
+        state.weakIds.add(q.id);
+        saveWeakIds();
+        updateStarUI();
+      }
+      updateHeaderBadges();
+
+      state.sessionResults.push({
+        qId: q.id,
+        field: q.field,
+        topic: q.topic,
+        correct: isCorrect
+      });
+
+      // フィードバックバナー
+      const banner = document.getElementById('feedback-banner');
+      const emoji = document.getElementById('feedback-emoji');
+      const title = document.getElementById('feedback-title');
+      const sub = document.getElementById('feedback-sub');
+
+      if (isCorrect) {
+        const praise = PRAISE_MESSAGES[Math.floor(Math.random() * PRAISE_MESSAGES.length)];
+        banner.className = 'rounded-2xl p-3.5 border-2 flex items-start gap-2.5 bg-[#EAFFD6] border-[#58CC02] text-[#166534]';
+        emoji.textContent = '🎉';
+        title.textContent = praise.title;
+        sub.textContent = praise.sub;
+      } else {
+        banner.className = 'rounded-2xl p-3.5 border-2 flex items-start gap-2.5 bg-[#FFE5E5] border-[#FF4B4B] text-[#991B1B]';
+        emoji.textContent = '💪';
+        title.textContent = `正解は「${q.choices[q.answer].key}：${q.choices[q.answer].text}」`;
+        sub.textContent = '本番前にこのひっかけを潰せてラッキー！苦手リストに自動登録しました。';
+      }
+
+      // 解説カード描画
+      document.getElementById('exp-reason').textContent = q.reason;
+      const optList = document.getElementById('exp-options');
+      optList.innerHTML = q.optionsExp.map((line, i) => {
+        const isAns = i === q.answer;
+        return `<li class="p-2 rounded-lg ${isAns ? 'bg-green-50 border border-green-200 font-bold text-green-900' : 'bg-gray-50'}">${escapeHtml(line)}</li>`;
+      }).join('');
+      document.getElementById('exp-tip').textContent = q.tip;
+
+      const metaWrap = document.getElementById('exp-meta-wrap');
+      if (q.meta) {
+        metaWrap.classList.remove('hidden');
+        document.getElementById('exp-meta').textContent = q.meta;
+      } else {
+        metaWrap.classList.add('hidden');
+      }
+
+      // 次へボタンの文言
+      const nextBtn = document.getElementById('next-btn');
+      if (state.currentIndex === state.deck.length - 1) {
+        nextBtn.textContent = '結果を見る 🎉';
+      } else {
+        nextBtn.textContent = '次の問題へ →';
+      }
+
+      document.getElementById('feedback-area').classList.remove('hidden');
+      // 解説へスムーズに少しスクロール
+      setTimeout(() => {
+        banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 80);
+    }
+
+    // 次の問題へ
+    document.getElementById('next-btn').addEventListener('click', () => {
+      if (state.currentIndex < state.deck.length - 1) {
+        state.currentIndex += 1;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        showResult();
+      }
+    });
+
+    // =========================================================================
+    // 4. 結果画面
+    // =========================================================================
+    function showResult() {
+      closeDrawer();
+      document.getElementById('quiz-view').classList.add('hidden');
+      document.getElementById('result-view').classList.remove('hidden');
+
+      const total = state.sessionResults.length;
+      const correctCount = state.sessionResults.filter(r => r.correct).length;
+      const rate = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+      document.getElementById('res-rate').textContent = `${rate}%`;
+      document.getElementById('res-score').textContent = `${correctCount}/${total}`;
+      document.getElementById('res-max-streak').textContent = `🔥${state.maxStreak}`;
+
+      const emoji = document.getElementById('res-emoji');
+      const headline = document.getElementById('res-headline');
+      const message = document.getElementById('res-message');
+
+      if (rate >= 80) {
+        emoji.textContent = '🏆';
+        headline.textContent = '圧倒的！合格圏内ペースです！';
+        message.textContent = '650点以上がはっきり見えてきました！この調子で本番を迎えましょう！';
+      } else if (rate >= 60) {
+        emoji.textContent = '🎉';
+        headline.textContent = 'ナイスファイト！合格ライン突破！';
+        message.textContent = 'あと少し間違えた問題を潰せば、余裕を持って確実に合格できます！';
+      } else {
+        emoji.textContent = '🔥';
+        headline.textContent = '伸びしろ発見！本番前に潰せてラッキー！';
+        message.textContent = '間違えた問題は苦手リストに登録済みです。即リベンジで一気に定着させましょう！';
+      }
+
+      // 分野別スコア
+      const fields = ['ストラテジ', 'マネジメント', 'テクノロジ'];
+      const breakdownEl = document.getElementById('res-breakdown');
+      breakdownEl.innerHTML = '';
+      fields.forEach(f => {
+        const items = state.sessionResults.filter(r => r.field === f);
+        if (items.length === 0) return;
+        const ok = items.filter(r => r.correct).length;
+        const pct = Math.round((ok / items.length) * 100);
+        breakdownEl.innerHTML += `
+          <div>
+            <div class="flex justify-between text-xs font-bold mb-1">
+              <span>${f}</span>
+              <span>${ok} / ${items.length} (${pct}%)</span>
+            </div>
+            <div class="h-2.5 bg-gray-200 rounded-full overflow-hidden">
+              <div class="h-full bg-[#1CB0F6] rounded-full" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      });
+
+      // 今日できるようになったこと
+      const masteredEl = document.getElementById('res-mastered');
+      const mastered = state.sessionResults.filter(r => r.correct);
+      if (mastered.length === 0) {
+        masteredEl.innerHTML = '<li class="text-gray-500 font-medium">今回は弱点発見回！解説を読んだ論点をリベンジで正解にしましょう！</li>';
+      } else {
+        masteredEl.innerHTML = mastered.map(m =>
+          `<li class="flex items-center gap-1.5"><span class="text-green-500">✔</span><span>${escapeHtml(m.topic)}</span></li>`
+        ).join('');
+      }
+
+      // 間違えた問題だけ即リベンジボタン
+      const wrongIds = state.sessionResults.filter(r => !r.correct).map(r => r.qId);
+      const revengeBtn = document.getElementById('res-revenge-btn');
+      if (wrongIds.length > 0) {
+        revengeBtn.classList.remove('hidden');
+        revengeBtn.textContent = `🔥 間違えた${wrongIds.length}問だけ即リベンジ`;
+        revengeBtn.onclick = () => {
+          const revengeDeck = QUESTIONS.filter(q => wrongIds.includes(q.id));
+          startMode(state.mode, revengeDeck);
+        };
+      } else {
+        revengeBtn.classList.add('hidden');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('res-retry-btn').addEventListener('click', () => startMode(state.mode));
+    document.getElementById('go-all-btn').addEventListener('click', () => startMode('all'));
+
+    // タブイベント
+    document.querySelectorAll('.mode-tab').forEach(btn => {
+      btn.addEventListener('click', () => startMode(btn.dataset.mode));
+    });
+
+    // =========================================================================
+    // 5. ★迷った トグル（上部＆下部ツールバー同期）
+    // =========================================================================
+    function toggleStar() {
+      const q = getCurrentQuestion();
+      if (!q) return;
+      if (state.weakIds.has(q.id)) {
+        state.weakIds.delete(q.id);
+        showToast('苦手リストから外しました');
+      } else {
+        state.weakIds.add(q.id);
+        showToast('★ 苦手リストに追加しました');
+      }
+      saveWeakIds();
+      updateStarUI();
+    }
+
+    function updateStarUI() {
+      const q = getCurrentQuestion();
+      const isStarred = q ? state.weakIds.has(q.id) : false;
+
+      const topBtn = document.getElementById('star-toggle-top');
+      const topIcon = document.getElementById('star-icon-top');
+      const tbBtn = document.getElementById('tb-star-btn');
+      const tbIcon = document.getElementById('tb-star-icon');
+
+      if (isStarred) {
+        topBtn.className = 'shrink-0 flex items-center gap-1 text-xs font-extrabold px-2.5 py-1 rounded-xl border-2 border-amber-400 bg-amber-50 text-amber-700 transition-colors';
+        topIcon.textContent = '★';
+        tbBtn.classList.add('text-amber-600');
+        tbBtn.classList.remove('text-gray-600');
+        tbIcon.textContent = '★';
+      } else {
+        topBtn.className = 'shrink-0 flex items-center gap-1 text-xs font-extrabold px-2.5 py-1 rounded-xl border-2 border-gray-200 bg-white text-gray-500 transition-colors';
+        topIcon.textContent = '☆';
+        tbBtn.classList.remove('text-amber-600');
+        tbBtn.classList.add('text-gray-600');
+        tbIcon.textContent = '☆';
+      }
+    }
+
+    document.getElementById('star-toggle-top').addEventListener('click', toggleStar);
+    document.getElementById('tb-star-btn').addEventListener('click', toggleStar);
+
+    // =========================================================================
+    // 6. 下部スライドアップツールパネル制御
+    // =========================================================================
+    function openDrawer(type) {
+      const drawer = document.getElementById('tool-drawer');
+      const calcPanel = document.getElementById('calc-panel');
+      const memoPanel = document.getElementById('memo-panel');
+      const title = document.getElementById('drawer-title');
+      const main = document.getElementById('main-content');
+
+      if (state.activeDrawer === type) {
+        closeDrawer();
+        return;
+      }
+
+      state.activeDrawer = type;
+      drawer.classList.add('open');
+      drawer.setAttribute('aria-hidden', 'false');
+      main.style.paddingBottom = '380px';
+
+      document.getElementById('tb-calc-btn').classList.toggle('text-[#1CB0F6]', type === 'calc');
+      document.getElementById('tb-memo-btn').classList.toggle('text-[#1CB0F6]', type === 'memo');
+
+      if (type === 'calc') {
+        title.textContent = '🧮 内蔵電卓';
+        calcPanel.classList.remove('hidden');
+        memoPanel.classList.add('hidden');
+      } else {
+        title.textContent = '✏️ メモ帳（問題ごと保存）';
+        calcPanel.classList.add('hidden');
+        memoPanel.classList.remove('hidden');
+        // キャンバスサイズ再計算（表示直後に正しく取得するため）
+        setTimeout(() => resizeCanvas(), 50);
+      }
+    }
+
+    function closeDrawer() {
+      state.activeDrawer = null;
+      const drawer = document.getElementById('tool-drawer');
+      drawer.classList.remove('open');
+      drawer.setAttribute('aria-hidden', 'true');
+      document.getElementById('main-content').style.paddingBottom = '96px';
+      document.getElementById('tb-calc-btn').classList.remove('text-[#1CB0F6]');
+      document.getElementById('tb-memo-btn').classList.remove('text-[#1CB0F6]');
+    }
+
+    document.getElementById('tb-calc-btn').addEventListener('click', () => openDrawer('calc'));
+    document.getElementById('tb-memo-btn').addEventListener('click', () => openDrawer('memo'));
+    document.getElementById('close-drawer-btn').addEventListener('click', closeDrawer);
+
+    // =========================================================================
+    // 7. 内蔵電卓ロジック
+    // =========================================================================
+    let calc = {
+      current: '0',
+      previous: null,
+      operator: null,
+      resetNext: false,
+      historyText: ''
+    };
+
+    const opSymbolMap = { '+': '+', '-': '−', '*': '×', '/': '÷' };
+
+    function updateCalcUI() {
+      document.getElementById('calc-display').textContent = calc.current;
+      document.getElementById('calc-history').textContent = calc.historyText;
+    }
+
+    function formatCalcNumber(num) {
+      if (!isFinite(num)) return 'エラー';
+      // 浮動小数点誤差を丸める
+      const rounded = Math.round(num * 1e10) / 1e10;
+      return String(rounded);
+    }
+
+    function computeCalc(a, b, op) {
+      const x = parseFloat(a);
+      const y = parseFloat(b);
+      if (isNaN(x) || isNaN(y)) return 0;
+      switch (op) {
+        case '+': return x + y;
+        case '-': return x - y;
+        case '*': return x * y;
+        case '/': return y === 0 ? Infinity : x / y;
+        default: return y;
+      }
+    }
+
+    document.querySelectorAll('.calc-key').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.calc;
+
+        if (key === 'C') {
+          calc = { current: '0', previous: null, operator: null, resetNext: false, historyText: '' };
+          updateCalcUI();
+          return;
+        }
+
+        if (key === 'BS') {
+          if (calc.resetNext || calc.current === 'エラー') {
+            calc.current = '0';
+            calc.resetNext = false;
+          } else if (calc.current.length > 1) {
+            calc.current = calc.current.slice(0, -1);
+          } else {
+            calc.current = '0';
+          }
+          updateCalcUI();
+          return;
+        }
+
+        if (key === '%') {
+          const val = parseFloat(calc.current);
+          if (!isNaN(val)) {
+            calc.current = formatCalcNumber(val / 100);
+          }
+          updateCalcUI();
+          return;
+        }
+
+        if (['+', '-', '*', '/'].includes(key)) {
+          if (calc.operator && !calc.resetNext && calc.previous !== null) {
+            const res = computeCalc(calc.previous, calc.current, calc.operator);
+            calc.current = formatCalcNumber(res);
+          }
+          calc.previous = calc.current;
+          calc.operator = key;
+          calc.resetNext = true;
+          calc.historyText = `${calc.previous} ${opSymbolMap[key]}`;
+          updateCalcUI();
+          return;
+        }
+
+        if (key === '=') {
+          if (calc.operator && calc.previous !== null) {
+            const res = computeCalc(calc.previous, calc.current, calc.operator);
+            calc.historyText = `${calc.previous} ${opSymbolMap[calc.operator]} ${calc.current} =`;
+            calc.current = formatCalcNumber(res);
+            calc.previous = null;
+            calc.operator = null;
+            calc.resetNext = true;
+            updateCalcUI();
+          }
+          return;
+        }
+
+        // 数字・小数点
+        if (calc.resetNext || calc.current === 'エラー') {
+          calc.current = (key === '.') ? '0.' : (key === '00' ? '0' : key);
+          calc.resetNext = false;
+        } else {
+          if (key === '.') {
+            if (!calc.current.includes('.')) calc.current += '.';
+          } else if (calc.current === '0') {
+            calc.current = (key === '00') ? '0' : key;
+          } else {
+            if (calc.current.length < 14) calc.current += key;
+          }
+        }
+        updateCalcUI();
+      });
+    });
+
+    // 電卓からメモへ転記
+    document.getElementById('calc-to-memo-btn').addEventListener('click', () => {
+      const q = getCurrentQuestion();
+      if (!q) return;
+      const line = calc.historyText.endsWith('=')
+        ? `${calc.historyText} ${calc.current}`
+        : calc.current;
+      const prev = state.textMemos[q.id] || '';
+      state.textMemos[q.id] = prev ? `${prev}\n${line}` : line;
+      document.getElementById('memo-textarea').value = state.textMemos[q.id];
+      showToast(`📝 「${line}」をメモに転記しました`);
+    });
+
+    // =========================================================================
+    // 8. 内蔵メモ帳（手書きCanvas＆テキスト）
+    // =========================================================================
+    const memoTabDraw = document.getElementById('memo-tab-draw');
+    const memoTabText = document.getElementById('memo-tab-text');
+    const memoDrawArea = document.getElementById('memo-draw-area');
+    const memoTextArea = document.getElementById('memo-text-area');
+    const textareaEl = document.getElementById('memo-textarea');
+
+    function switchMemoTab(tab) {
+      state.memoTab = tab;
+      if (tab === 'draw') {
+        memoTabDraw.className = 'flex-1 py-1.5 rounded-lg text-xs font-extrabold bg-white text-gray-800 shadow-sm';
+        memoTabText.className = 'flex-1 py-1.5 rounded-lg text-xs font-extrabold text-gray-500';
+        memoDrawArea.classList.remove('hidden');
+        memoTextArea.classList.add('hidden');
+        setTimeout(() => resizeCanvas(), 30);
+      } else {
+        memoTabText.className = 'flex-1 py-1.5 rounded-lg text-xs font-extrabold bg-white text-gray-800 shadow-sm';
+        memoTabDraw.className = 'flex-1 py-1.5 rounded-lg text-xs font-extrabold text-gray-500';
+        memoTextArea.classList.remove('hidden');
+        memoDrawArea.classList.add('hidden');
+      }
+    }
+
+    memoTabDraw.addEventListener('click', () => switchMemoTab('draw'));
+    memoTabText.addEventListener('click', () => switchMemoTab('text'));
+
+    // テキストメモ保存＆記号入力
+    textareaEl.addEventListener('input', () => {
+      const q = getCurrentQuestion();
+      if (q) state.textMemos[q.id] = textareaEl.value;
+    });
+
+    document.querySelectorAll('.sym-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sym = btn.dataset.sym;
+        const start = textareaEl.selectionStart;
+        const end = textareaEl.selectionEnd;
+        const val = textareaEl.value;
+        textareaEl.value = val.slice(0, start) + sym + val.slice(end);
+        textareaEl.selectionStart = textareaEl.selectionEnd = start + sym.length;
+        textareaEl.focus();
+        const q = getCurrentQuestion();
+        if (q) state.textMemos[q.id] = textareaEl.value;
+      });
+    });
+
+    document.getElementById('text-clear-btn').addEventListener('click', () => {
+      const q = getCurrentQuestion();
+      textareaEl.value = '';
+      if (q) state.textMemos[q.id] = '';
+    });
+
+    // 手書きCanvas（Retina対応・マウス＆タッチ両対応）
+    const canvas = document.getElementById('draw-canvas');
+    const ctx = canvas.getContext('2d');
+    let isDrawing = false;
+    let penColor = '#111827';
+    let penSize = 2.5;
+    let currentStroke = null;
+
+    function getCurrentStrokes() {
+      const q = getCurrentQuestion();
+      if (!q) return [];
+      if (!state.drawStrokes[q.id]) state.drawStrokes[q.id] = [];
+      return state.drawStrokes[q.id];
+    }
+
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      redrawCanvas();
+    }
+
+    function redrawCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      const strokes = getCurrentStrokes();
+      strokes.forEach(stroke => {
+        if (stroke.points.length < 2) return;
+        ctx.beginPath();
+        ctx.strokeStyle = stroke.color;
+        ctx.lineWidth = stroke.size;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.moveTo(stroke.points[0].x, stroke.points[0].y);
+        for (let i = 1; i < stroke.points.length; i++) {
+          ctx.lineTo(stroke.points[i].x, stroke.points[i].y);
+        }
+        ctx.stroke();
+      });
+    }
+
+    function getCanvasPoint(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: clientX - rect.left,
+        y: clientY - rect.top
+      };
+    }
+
+    function startDraw(e) {
+      if (e.cancelable) e.preventDefault();
+      isDrawing = true;
+      const pt = getCanvasPoint(e);
+      currentStroke = { color: penColor, size: penSize, points: [pt] };
+      getCurrentStrokes().push(currentStroke);
+    }
+
+    function moveDraw(e) {
+      if (!isDrawing || !currentStroke) return;
+      if (e.cancelable) e.preventDefault();
+      const pt = getCanvasPoint(e);
+      const prev = currentStroke.points[currentStroke.points.length - 1];
+      currentStroke.points.push(pt);
+
+      ctx.beginPath();
+      ctx.strokeStyle = currentStroke.color;
+      ctx.lineWidth = currentStroke.size;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.moveTo(prev.x, prev.y);
+      ctx.lineTo(pt.x, pt.y);
+      ctx.stroke();
+    }
+
+    function endDraw() {
+      isDrawing = false;
+      currentStroke = null;
+    }
+
+    canvas.addEventListener('mousedown', startDraw);
+    canvas.addEventListener('mousemove', moveDraw);
+    window.addEventListener('mouseup', endDraw);
+
+    canvas.addEventListener('touchstart', startDraw, { passive: false });
+    canvas.addEventListener('touchmove', moveDraw, { passive: false });
+    window.addEventListener('touchend', endDraw);
+
+    // ペン色・太さ・Undo・全消去
+    document.querySelectorAll('.pen-color-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        penColor = btn.dataset.color;
+        document.querySelectorAll('.pen-color-btn').forEach(b => b.classList.remove('ring-2', 'ring-offset-1', 'ring-sky-500'));
+        btn.classList.add('ring-2', 'ring-offset-1', 'ring-sky-500');
+      });
+    });
+
+    document.querySelectorAll('.pen-size-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        penSize = parseFloat(btn.dataset.size);
+        document.querySelectorAll('.pen-size-btn').forEach(b => {
+          b.className = 'pen-size-btn px-2 py-0.5 rounded-md text-[11px] font-extrabold text-gray-500';
+        });
+        btn.className = 'pen-size-btn px-2 py-0.5 rounded-md text-[11px] font-extrabold bg-white text-gray-800 shadow-sm';
+      });
+    });
+
+    document.getElementById('canvas-undo-btn').addEventListener('click', () => {
+      const strokes = getCurrentStrokes();
+      if (strokes.length > 0) {
+        strokes.pop();
+        redrawCanvas();
+      }
+    });
+
+    document.getElementById('canvas-clear-btn').addEventListener('click', () => {
+      const q = getCurrentQuestion();
+      if (q) {
+        state.drawStrokes[q.id] = [];
+        redrawCanvas();
+      }
+    });
+
+    function syncMemoForCurrentQuestion() {
+      const q = getCurrentQuestion();
+      if (!q) return;
+      textareaEl.value = state.textMemos[q.id] || '';
+      if (state.activeDrawer === 'memo' && state.memoTab === 'draw') {
+        redrawCanvas();
+      }
+    }
+
+    window.addEventListener('resize', () => {
+      if (state.activeDrawer === 'memo' && state.memoTab === 'draw') {
+        resizeCanvas();
+      }
+    });
+
+    // =========================================================================
+    // 9. 初期化
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initPWAAssets();
+      loadWeakIds();
+      startMode('all');
+    });
+  </script>
+</body>
+</html>
