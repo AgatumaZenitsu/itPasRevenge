@@ -1,10 +1,8 @@
 <!DOCTYPE html>
 <html lang="ja">
-
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport"
-    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Iパス日替わり">
@@ -14,9 +12,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+JP:wght@500;700;900&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --safe-top: env(safe-area-inset-top, 0px);
@@ -28,8 +24,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html,
-    body {
+    html, body {
       margin: 0;
       padding: 0;
       width: 100%;
@@ -64,24 +59,20 @@
     .duo-btn {
       transition: transform 0.08s ease, box-shadow 0.08s ease;
     }
-
     .duo-btn:active:not(:disabled) {
       transform: translateY(3px);
       box-shadow: none !important;
     }
-
     .duo-green {
       background-color: #58cc02;
       box-shadow: 0 4px 0 #46a302;
       color: #ffffff;
     }
-
     .duo-blue {
       background-color: #1cb0f6;
       box-shadow: 0 4px 0 #1899d6;
       color: #ffffff;
     }
-
     .duo-orange {
       background-color: #ff9600;
       box-shadow: 0 4px 0 #d97706;
@@ -94,93 +85,66 @@
       box-shadow: 0 4px 0 #e2e8f0;
       transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease;
     }
-
     .duo-choice:active:not(:disabled) {
       transform: translateY(3px);
       box-shadow: 0 1px 0 #e2e8f0;
     }
-
     .duo-choice.correct {
       background-color: #ecfdf5;
       border-color: #10b981;
       box-shadow: 0 4px 0 #059669;
       color: #065f46;
     }
-
     .duo-choice.wrong {
       background-color: #fef2f2;
       border-color: #ef4444;
       box-shadow: 0 4px 0 #dc2626;
       color: #991b1b;
     }
-
     .duo-choice.dimmed {
       opacity: 0.52;
       box-shadow: none;
     }
 
     @keyframes popIn {
-      0% {
-        transform: scale(0.92);
-        opacity: 0;
-      }
-
-      70% {
-        transform: scale(1.02);
-        opacity: 1;
-      }
-
-      100% {
-        transform: scale(1);
-        opacity: 1;
-      }
+      0% { transform: scale(0.92); opacity: 0; }
+      70% { transform: scale(1.02); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
     }
-
     @keyframes shake {
-
-      0%,
-      100% {
-        transform: translateX(0);
-      }
-
-      20% {
-        transform: translateX(-6px);
-      }
-
-      40% {
-        transform: translateX(6px);
-      }
-
-      60% {
-        transform: translateX(-4px);
-      }
-
-      80% {
-        transform: translateX(4px);
-      }
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
     }
-
     @keyframes slideUp {
-      from {
-        transform: translateY(100%);
-      }
-
-      to {
-        transform: translateY(0);
-      }
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    @keyframes angryShake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      15% { transform: translate(-5px, -2px) rotate(-3deg); }
+      30% { transform: translate(5px, 2px) rotate(3deg); }
+      45% { transform: translate(-4px, 1px) rotate(-2deg); }
+      60% { transform: translate(4px, -1px) rotate(2deg); }
+      75% { transform: translate(-2px, 1px) rotate(-1deg); }
+    }
+    @keyframes auraPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55), 0 0 28px rgba(249, 115, 22, 0.45); }
+      50% { box-shadow: 0 0 0 14px rgba(239, 68, 68, 0), 0 0 40px rgba(239, 68, 68, 0.7); }
+    }
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
     }
 
-    .animate-pop {
-      animation: popIn 0.26s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-    }
-
-    .animate-shake {
-      animation: shake 0.34s ease-in-out;
-    }
-
-    .animate-sheet {
-      animation: slideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
+    .animate-pop { animation: popIn 0.26s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .animate-shake { animation: shake 0.34s ease-in-out; }
+    .animate-sheet { animation: slideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-angry { animation: angryShake 0.55s ease-in-out infinite; }
+    .animate-aura { animation: auraPulse 1.6s ease-in-out infinite; }
+    .animate-float { animation: floatGentle 2.8s ease-in-out infinite; }
 
     #memo-canvas {
       touch-action: none;
@@ -191,14 +155,8 @@
       background-size: 18px 18px;
     }
 
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
     .kw-mark {
       background: linear-gradient(transparent 52%, #fde047 52%);
@@ -208,7 +166,6 @@
     }
   </style>
 </head>
-
 <body>
   <div class="app-shell">
     <!-- ヘッダー＆日替わりダッシュボード -->
@@ -216,27 +173,25 @@
       <!-- 1段目：タイトル・ストリーク・音・PWA -->
       <div class="flex items-center justify-between gap-2 mb-2">
         <div class="flex items-center gap-2 min-w-0">
-          <div
-            class="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-sky-600 flex items-center justify-center text-white font-black text-xs shadow-sm shrink-0">
-            6.5
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-100 to-emerald-100 border border-sky-200 flex items-center justify-center overflow-hidden shadow-sm shrink-0">
+            <img src="./penguin_normal.png" alt="ITパスリペンギン" class="w-full h-full object-cover" onerror="window.handlePenguinImgError(this, 'normal', 'w-8 h-8')">
           </div>
           <div class="truncate">
             <h1 class="text-sm font-black text-slate-800 leading-tight truncate">Iパス 日替わり道場</h1>
-            <p id="total-progress-label" class="text-[10px] font-extrabold text-emerald-600 leading-tight">クリア済み 0/50問
-            </p>
+            <p id="total-progress-label" class="text-[10px] font-extrabold text-emerald-600 leading-tight">クリア済み 0/50問</p>
           </div>
         </div>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <div title="連続学習日数"
-            class="flex items-center gap-1 bg-orange-50 border border-orange-200 text-orange-600 px-2.5 py-1 rounded-full text-xs font-black">
+        <div class="flex items-center gap-1 shrink-0">
+          <div title="連続学習日数" class="flex items-center gap-1 bg-orange-50 border border-orange-200 text-orange-600 px-2 py-1 rounded-full text-xs font-black">
             <span>🔥</span><span id="streak-days">0日</span>
           </div>
-          <button id="btn-sound" type="button" aria-label="効果音切替"
-            class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-sm active:scale-95 transition">
+          <button id="btn-angry-demo" type="button" title="怒りペンギンテスト" aria-label="怒りテスト" class="w-8 h-8 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center text-sm active:scale-95 transition">
+            😠
+          </button>
+          <button id="btn-sound" type="button" aria-label="効果音切替" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-sm active:scale-95 transition">
             🔊
           </button>
-          <button id="btn-pwa" type="button" aria-label="ホーム画面追加ガイド"
-            class="w-8 h-8 rounded-xl bg-sky-50 border border-sky-200 text-sky-600 flex items-center justify-center text-sm active:scale-95 transition">
+          <button id="btn-pwa" type="button" aria-label="ホーム画面追加ガイド" class="w-8 h-8 rounded-xl bg-sky-50 border border-sky-200 text-sky-600 flex items-center justify-center text-sm active:scale-95 transition">
             📲
           </button>
         </div>
@@ -247,32 +202,25 @@
 
       <!-- 3段目：モード切替タブ（4モード） -->
       <nav class="grid grid-cols-4 gap-1 bg-slate-100 p-1 rounded-xl mb-2" aria-label="学習モード">
-        <button data-mode="daily"
-          class="mode-tab py-1.5 px-0.5 rounded-lg text-[10px] font-extrabold transition text-center leading-tight">
+        <button data-mode="daily" class="mode-tab py-1.5 px-0.5 rounded-lg text-[10px] font-extrabold transition text-center leading-tight">
           📅 今日の10問
         </button>
-        <button data-mode="random"
-          class="mode-tab py-1.5 px-0.5 rounded-lg text-[10px] font-extrabold transition text-center leading-tight">
+        <button data-mode="random" class="mode-tab py-1.5 px-0.5 rounded-lg text-[10px] font-extrabold transition text-center leading-tight">
           ⚡ 未出題10問
         </button>
-        <button data-mode="calc"
-          class="mode-tab py-1.5 px-0.5 rounded-lg text-[10px] font-extrabold transition text-center leading-tight">
+        <button data-mode="calc" class="mode-tab py-1.5 px-0.5 rounded-lg text-[10px] font-extrabold transition text-center leading-tight">
           🧮 計算特化
         </button>
-        <button data-mode="review"
-          class="mode-tab py-1.5 px-0.5 rounded-lg text-[10px] font-extrabold transition text-center leading-tight relative">
+        <button data-mode="review" class="mode-tab py-1.5 px-0.5 rounded-lg text-[10px] font-extrabold transition text-center leading-tight relative">
           🔥 苦手復習
-          <span id="review-badge"
-            class="hidden absolute -top-1.5 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-rose-500 text-white text-[9px] font-black flex items-center justify-center shadow-sm">0</span>
+          <span id="review-badge" class="hidden absolute -top-1.5 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-rose-500 text-white text-[9px] font-black flex items-center justify-center shadow-sm">0</span>
         </button>
       </nav>
 
       <!-- 4段目：セット内プログレスバー -->
       <div class="flex items-center gap-2">
         <div class="flex-1 h-2.5 bg-slate-200 rounded-full overflow-hidden">
-          <div id="progress-bar"
-            class="h-full bg-gradient-to-r from-emerald-400 to-emerald-500 rounded-full transition-all duration-300"
-            style="width: 0%;"></div>
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-emerald-400 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
         </div>
         <span id="progress-text" class="text-[11px] font-black text-slate-500 tabular-nums shrink-0">0/10</span>
       </div>
@@ -282,15 +230,23 @@
     <main class="flex-1 px-3.5 pt-3 pb-28">
       <!-- クイズ画面 -->
       <section id="quiz-view" class="space-y-3">
+        <!-- ペンギンコーチのひとことバナー -->
+        <div id="coach-banner" class="bg-gradient-to-r from-sky-50 via-white to-emerald-50 border-2 border-sky-200 rounded-2xl px-3 py-2 flex items-center gap-2.5 shadow-sm">
+          <div class="w-11 h-11 rounded-full bg-white border-2 border-sky-300 flex items-center justify-center overflow-hidden shrink-0 animate-float">
+            <img src="./penguin_normal.png" alt="ペンギンコーチ" class="w-full h-full object-cover" onerror="window.handlePenguinImgError(this, 'normal', 'w-10 h-10')">
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="text-[10px] font-black text-sky-700 leading-tight">🐧 ITパスリペンギン（専属コーチ）</p>
+            <p id="coach-message" class="text-xs font-extrabold text-slate-700 leading-snug mt-0.5">今日も10問コツコツいこう！650点突破は目前だよ！</p>
+          </div>
+        </div>
+
         <!-- メタタグ -->
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center flex-wrap gap-1.5">
-            <span id="q-day-badge"
-              class="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Day 1</span>
-            <span id="q-category"
-              class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">ストラテジ</span>
-            <span id="q-difficulty"
-              class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">🔥 痒い中級＋α</span>
+            <span id="q-day-badge" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Day 1</span>
+            <span id="q-category" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">ストラテジ</span>
+            <span id="q-difficulty" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">🔥 痒い中級＋α</span>
           </div>
           <span id="q-subtag" class="text-[10px] font-bold text-slate-400 shrink-0"></span>
         </div>
@@ -299,34 +255,27 @@
         <div class="bg-white rounded-2xl border-2 border-slate-200 p-4 shadow-sm">
           <div class="flex items-center justify-between mb-1.5">
             <span id="q-number-tag" class="text-xs font-black text-emerald-600">Q1 / 10</span>
-            <span id="q-solved-mark"
-              class="hidden text-[10px] font-extrabold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">✓
-              解答済</span>
+            <span id="q-solved-mark" class="hidden text-[10px] font-extrabold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">✓ 解答済</span>
           </div>
           <p id="q-text" class="text-[15px] leading-relaxed font-bold text-slate-800 whitespace-pre-line"></p>
         </div>
 
         <!-- 計算問題専用：解法の型ガイド -->
         <div id="calc-guide-box" class="hidden bg-indigo-50 border-2 border-indigo-200 rounded-2xl overflow-hidden">
-          <button id="btn-toggle-guide" type="button"
-            class="w-full px-3.5 py-2.5 flex items-center justify-between text-left font-extrabold text-xs text-indigo-800">
+          <button id="btn-toggle-guide" type="button" class="w-full px-3.5 py-2.5 flex items-center justify-between text-left font-extrabold text-xs text-indigo-800">
             <span>💡 解法の型を見る（計算3ステップ）</span>
             <span id="guide-arrow" class="transition-transform duration-200">▼</span>
           </button>
-          <div id="calc-guide-content"
-            class="hidden px-3.5 pb-3 pt-1 text-xs text-indigo-950 space-y-1.5 border-t border-indigo-200/70"></div>
+          <div id="calc-guide-content" class="hidden px-3.5 pb-3 pt-1 text-xs text-indigo-950 space-y-1.5 border-t border-indigo-200/70"></div>
         </div>
 
         <!-- 2段階ヒント（注目キーワード＋作問意図） -->
         <div class="space-y-2">
-          <button id="btn-hint" type="button"
-            class="w-full py-2.5 px-3.5 rounded-xl bg-amber-50 border-2 border-amber-300 text-amber-900 font-extrabold text-xs flex items-center justify-between active:scale-[0.99] transition">
+          <button id="btn-hint" type="button" class="w-full py-2.5 px-3.5 rounded-xl bg-amber-50 border-2 border-amber-300 text-amber-900 font-extrabold text-xs flex items-center justify-between active:scale-[0.99] transition">
             <span id="btn-hint-text">💡 第1段階ヒント：注目キーワードを光らせる</span>
-            <span id="hint-step-badge"
-              class="bg-amber-200 text-amber-900 px-2 py-0.5 rounded-full text-[10px]">0/2</span>
+            <span id="hint-step-badge" class="bg-amber-200 text-amber-900 px-2 py-0.5 rounded-full text-[10px]">0/2</span>
           </button>
-          <div id="hint-box"
-            class="hidden bg-amber-50/90 border border-amber-200 rounded-xl p-3 text-xs space-y-2 animate-pop">
+          <div id="hint-box" class="hidden bg-amber-50/90 border border-amber-200 rounded-xl p-3 text-xs space-y-2 animate-pop">
             <div id="hint-1-area" class="hidden">
               <p class="font-black text-amber-800 mb-0.5">🔍 第1段階：注目キーワード</p>
               <p id="hint-1-text" class="text-slate-700 font-bold leading-relaxed"></p>
@@ -366,8 +315,7 @@
             <p id="exp-tip" class="text-xs leading-relaxed font-extrabold text-amber-950"></p>
           </div>
 
-          <button id="btn-next" type="button"
-            class="w-full min-h-[52px] rounded-2xl font-black text-base duo-btn duo-green flex items-center justify-center gap-2">
+          <button id="btn-next" type="button" class="w-full min-h-[52px] rounded-2xl font-black text-base duo-btn duo-green flex items-center justify-center gap-2">
             <span id="btn-next-label">次の問題へ</span>
             <span>➔</span>
           </button>
@@ -377,11 +325,11 @@
       <!-- セット完了画面 -->
       <section id="complete-view" class="hidden py-3 space-y-4 animate-pop">
         <div class="bg-white rounded-3xl border-2 border-slate-200 p-5 text-center shadow-sm space-y-4">
-          <div id="complete-emoji" class="text-5xl">🏆</div>
+          <div id="complete-mascot-wrap" class="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-sky-50 to-emerald-50 border-4 border-emerald-200 flex items-center justify-center overflow-hidden shadow-md">
+            <img id="complete-mascot-img" src="./penguin_normal.png" alt="ITパスリペンギン" class="w-full h-full object-cover" onerror="window.handlePenguinImgError(this, 'normal', 'w-20 h-20')">
+          </div>
           <div>
-            <span id="complete-stamp-badge"
-              class="hidden inline-block mb-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-black">✅
-              Day 達成スタンプ獲得！</span>
+            <span id="complete-stamp-badge" class="hidden inline-block mb-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-black">✅ Day 達成スタンプ獲得！</span>
             <h2 id="complete-title" class="text-xl font-black text-slate-800">セッション完了！</h2>
             <p id="complete-subtitle" class="text-xs font-bold text-slate-500 mt-1"></p>
           </div>
@@ -403,16 +351,13 @@
           </div>
 
           <div class="space-y-2.5 pt-1">
-            <button id="btn-instant-revenge" type="button"
-              class="hidden w-full min-h-[52px] rounded-2xl font-black text-sm duo-btn duo-orange">
+            <button id="btn-instant-revenge" type="button" class="hidden w-full min-h-[52px] rounded-2xl font-black text-sm duo-btn duo-orange">
               🔥 間違えた問題だけ今すぐ即リベンジ
             </button>
-            <button id="btn-next-day" type="button"
-              class="hidden w-full min-h-[52px] rounded-2xl font-black text-sm duo-btn duo-blue">
+            <button id="btn-next-day" type="button" class="hidden w-full min-h-[52px] rounded-2xl font-black text-sm duo-btn duo-blue">
               📅 次のDayへ進む
             </button>
-            <button id="btn-retry-mode" type="button"
-              class="w-full min-h-[48px] rounded-2xl font-extrabold text-sm bg-slate-100 text-slate-700 border-2 border-slate-200">
+            <button id="btn-retry-mode" type="button" class="w-full min-h-[48px] rounded-2xl font-extrabold text-sm bg-slate-100 text-slate-700 border-2 border-slate-200">
               🔄 もう1回シャッフル演習する
             </button>
           </div>
@@ -427,8 +372,7 @@
           <p class="text-xs font-bold text-slate-500 leading-relaxed">
             間違えた問題や、下部バーの「★ 迷った」を押した問題が自動でここに貯まります。まずは今日の10問にチャレンジしましょう！
           </p>
-          <button id="btn-go-daily" type="button"
-            class="w-full min-h-[48px] rounded-2xl font-black text-sm duo-btn duo-green mt-2">
+          <button id="btn-go-daily" type="button" class="w-full min-h-[48px] rounded-2xl font-black text-sm duo-btn duo-green mt-2">
             📅 今日の10問へ戻る
           </button>
         </div>
@@ -436,129 +380,88 @@
     </main>
 
     <!-- 下部固定ツールバー（電卓・メモ帳・★迷った） -->
-    <footer
-      class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-3 pt-2 bottom-toolbar">
+    <footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-3 pt-2 bottom-toolbar">
       <div class="grid grid-cols-3 gap-2">
-        <button id="btn-open-calc" type="button"
-          class="min-h-[44px] rounded-xl bg-slate-800 text-white font-extrabold text-xs flex items-center justify-center gap-1 active:scale-95 transition shadow-sm">
+        <button id="btn-open-calc" type="button" class="min-h-[44px] rounded-xl bg-slate-800 text-white font-extrabold text-xs flex items-center justify-center gap-1 active:scale-95 transition shadow-sm">
           <span>🧮</span><span>電卓</span>
         </button>
-        <button id="btn-open-memo" type="button"
-          class="min-h-[44px] rounded-xl bg-indigo-600 text-white font-extrabold text-xs flex items-center justify-center gap-1 active:scale-95 transition shadow-sm">
+        <button id="btn-open-memo" type="button" class="min-h-[44px] rounded-xl bg-indigo-600 text-white font-extrabold text-xs flex items-center justify-center gap-1 active:scale-95 transition shadow-sm">
           <span>✏️</span><span>メモ帳</span>
         </button>
-        <button id="btn-bookmark" type="button"
-          class="min-h-[44px] rounded-xl bg-slate-100 border-2 border-slate-200 text-slate-600 font-extrabold text-xs flex items-center justify-center gap-1 active:scale-95 transition">
+        <button id="btn-bookmark" type="button" class="min-h-[44px] rounded-xl bg-slate-100 border-2 border-slate-200 text-slate-600 font-extrabold text-xs flex items-center justify-center gap-1 active:scale-95 transition">
           <span id="bookmark-icon">☆</span><span id="bookmark-label">迷った</span>
         </button>
       </div>
     </footer>
 
     <!-- トースト通知 -->
-    <div id="toast"
-      class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900/95 text-white text-xs font-extrabold px-4 py-2.5 rounded-full shadow-lg whitespace-nowrap">
-    </div>
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900/95 text-white text-xs font-extrabold px-4 py-2.5 rounded-full shadow-lg whitespace-nowrap"></div>
 
     <!-- ボトムシート：内蔵電卓 -->
-    <div id="calc-sheet-backdrop"
-      class="fixed inset-0 z-40 hidden bg-slate-900/50 backdrop-blur-[2px] flex items-end justify-center">
-      <div
-        class="w-full max-w-[430px] bg-white rounded-t-3xl p-4 pb-[calc(var(--safe-bottom)+16px)] shadow-2xl animate-sheet">
+    <div id="calc-sheet-backdrop" class="fixed inset-0 z-40 hidden bg-slate-900/50 backdrop-blur-[2px] flex items-end justify-center">
+      <div class="w-full max-w-[430px] bg-white rounded-t-3xl p-4 pb-[calc(var(--safe-bottom)+16px)] shadow-2xl animate-sheet">
         <div class="flex items-center justify-between mb-2.5">
           <h3 class="text-sm font-black text-slate-800 flex items-center gap-1.5"><span>🧮</span> 内蔵電卓</h3>
           <div class="flex items-center gap-2">
-            <button id="btn-calc-to-memo" type="button"
-              class="px-2.5 py-1 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-700 text-[11px] font-extrabold active:scale-95">📝
-              メモへ転記</button>
-            <button type="button" data-close-sheet="calc"
-              class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-black flex items-center justify-center">✕</button>
+            <button id="btn-calc-to-memo" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-50 border border-indigo-200 text-indigo-700 text-[11px] font-extrabold active:scale-95">📝 メモへ転記</button>
+            <button type="button" data-close-sheet="calc" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-black flex items-center justify-center">✕</button>
           </div>
         </div>
         <div class="bg-slate-900 rounded-2xl p-3.5 mb-3 text-right">
           <div id="calc-history" class="text-[11px] font-bold text-slate-400 min-h-[16px] truncate"></div>
-          <div id="calc-display"
-            class="text-3xl font-black text-white tabular-nums tracking-tight overflow-x-auto no-scrollbar">0</div>
+          <div id="calc-display" class="text-3xl font-black text-white tabular-nums tracking-tight overflow-x-auto no-scrollbar">0</div>
         </div>
         <div class="grid grid-cols-4 gap-2">
-          <button data-calc="C"
-            class="calc-key h-12 rounded-xl bg-rose-100 text-rose-700 font-black text-base active:scale-95">C</button>
-          <button data-calc="BS"
-            class="calc-key h-12 rounded-xl bg-slate-200 text-slate-700 font-black text-base active:scale-95">⌫</button>
-          <button data-calc="%"
-            class="calc-key h-12 rounded-xl bg-slate-200 text-slate-700 font-black text-base active:scale-95">%</button>
-          <button data-calc="/"
-            class="calc-key h-12 rounded-xl bg-amber-500 text-white font-black text-xl active:scale-95">÷</button>
+          <button data-calc="C" class="calc-key h-12 rounded-xl bg-rose-100 text-rose-700 font-black text-base active:scale-95">C</button>
+          <button data-calc="BS" class="calc-key h-12 rounded-xl bg-slate-200 text-slate-700 font-black text-base active:scale-95">⌫</button>
+          <button data-calc="%" class="calc-key h-12 rounded-xl bg-slate-200 text-slate-700 font-black text-base active:scale-95">%</button>
+          <button data-calc="/" class="calc-key h-12 rounded-xl bg-amber-500 text-white font-black text-xl active:scale-95">÷</button>
 
-          <button data-calc="7"
-            class="calc-key h-12 rounded-xl bg-slate-100 text-slate-800 font-black text-lg active:scale-95">7</button>
-          <button data-calc="8"
-            class="calc-key h-12 rounded-xl bg-slate-100 text-slate-800 font-black text-lg active:scale-95">8</button>
-          <button data-calc="9"
-            class="calc-key h-12 rounded-xl bg-slate-100 text-slate-800 font-black text-lg active:scale-95">9</button>
-          <button data-calc="*"
-            class="calc-key h-12 rounded-xl bg-amber-500 text-white font-black text-xl active:scale-95">×</button>
+          <button data-calc="7" class="calc-key h-12 rounded-xl bg-slate-100 text-slate-800 font-black text-lg active:scale-95">7</button>
+          <button data-calc="8" class="calc-key h-12 rounded-xl bg-slate-100 text-slate-800 font-black text-lg active:scale-95">8</button>
+          <button data-calc="9" class="calc-key h-12 rounded-xl bg-slate-100 text-slate-800 font-black text-lg active:scale-95">9</button>
+          <button data-calc="*" class="calc-key h-12 rounded-xl bg-amber-500 text-white font-black text-xl active:scale-95">×</button>
 
-          <button data-calc="4"
-            class="calc-key h-12 rounded-xl bg-slate-100 text-slate-800 font-black text-lg active:scale-95">4</button>
-          <button data-calc="5"
-            class="calc-key h-12 rounded-xl bg-slate-100 text-slate-800 font-black text-lg active:scale-95">5</button>
-          <button data-calc="6"
-            class="calc-key h-12 rounded-xl bg-slate-100 text-slate-800 font-black text-lg active:scale-95">6</button>
-          <button data-calc="-"
-            class="calc-key h-12 rounded-xl bg-amber-500 text-white font-black text-xl active:scale-95">−</button>
+          <button data-calc="4" class="calc-key h-12 rounded-xl bg-slate-100 text-slate-800 font-black text-lg active:scale-95">4</button>
+          <button data-calc="5" class="calc-key h-12 rounded-xl bg-slate-100 text-slate-800 font-black text-lg active:scale-95">5</button>
+          <button data-calc="6" class="calc-key h-12 rounded-xl bg-slate-100 text-slate-800 font-black text-lg active:scale-95">6</button>
+          <button data-calc="-" class="calc-key h-12 rounded-xl bg-amber-500 text-white font-black text-xl active:scale-95">−</button>
 
-          <button data-calc="1"
-            class="calc-key h-12 rounded-xl bg-slate-100 text-slate-800 font-black text-lg active:scale-95">1</button>
-          <button data-calc="2"
-            class="calc-key h-12 rounded-xl bg-slate-100 text-slate-800 font-black text-lg active:scale-95">2</button>
-          <button data-calc="3"
-            class="calc-key h-12 rounded-xl bg-slate-100 text-slate-800 font-black text-lg active:scale-95">3</button>
-          <button data-calc="+"
-            class="calc-key h-12 rounded-xl bg-amber-500 text-white font-black text-xl active:scale-95">＋</button>
+          <button data-calc="1" class="calc-key h-12 rounded-xl bg-slate-100 text-slate-800 font-black text-lg active:scale-95">1</button>
+          <button data-calc="2" class="calc-key h-12 rounded-xl bg-slate-100 text-slate-800 font-black text-lg active:scale-95">2</button>
+          <button data-calc="3" class="calc-key h-12 rounded-xl bg-slate-100 text-slate-800 font-black text-lg active:scale-95">3</button>
+          <button data-calc="+" class="calc-key h-12 rounded-xl bg-amber-500 text-white font-black text-xl active:scale-95">＋</button>
 
-          <button data-calc="0"
-            class="calc-key col-span-2 h-12 rounded-xl bg-slate-100 text-slate-800 font-black text-lg active:scale-95">0</button>
-          <button data-calc="."
-            class="calc-key h-12 rounded-xl bg-slate-100 text-slate-800 font-black text-lg active:scale-95">.</button>
-          <button data-calc="="
-            class="calc-key h-12 rounded-xl bg-emerald-500 text-white font-black text-xl active:scale-95">＝</button>
+          <button data-calc="0" class="calc-key col-span-2 h-12 rounded-xl bg-slate-100 text-slate-800 font-black text-lg active:scale-95">0</button>
+          <button data-calc="." class="calc-key h-12 rounded-xl bg-slate-100 text-slate-800 font-black text-lg active:scale-95">.</button>
+          <button data-calc="=" class="calc-key h-12 rounded-xl bg-emerald-500 text-white font-black text-xl active:scale-95">＝</button>
         </div>
       </div>
     </div>
 
     <!-- ボトムシート：内蔵メモ帳 -->
-    <div id="memo-sheet-backdrop"
-      class="fixed inset-0 z-40 hidden bg-slate-900/50 backdrop-blur-[2px] flex items-end justify-center">
-      <div
-        class="w-full max-w-[430px] bg-white rounded-t-3xl p-4 pb-[calc(var(--safe-bottom)+16px)] shadow-2xl animate-sheet">
+    <div id="memo-sheet-backdrop" class="fixed inset-0 z-40 hidden bg-slate-900/50 backdrop-blur-[2px] flex items-end justify-center">
+      <div class="w-full max-w-[430px] bg-white rounded-t-3xl p-4 pb-[calc(var(--safe-bottom)+16px)] shadow-2xl animate-sheet">
         <div class="flex items-center justify-between mb-2.5">
           <h3 class="text-sm font-black text-slate-800 flex items-center gap-1.5"><span>✏️</span> 計算・思考メモ帳</h3>
-          <button type="button" data-close-sheet="memo"
-            class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-black flex items-center justify-center">✕</button>
+          <button type="button" data-close-sheet="memo" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-black flex items-center justify-center">✕</button>
         </div>
 
         <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl mb-3">
-          <button id="tab-memo-draw" type="button"
-            class="py-1.5 rounded-lg text-xs font-extrabold bg-white text-indigo-700 shadow-sm">✏️ 手書きキャンバス</button>
-          <button id="tab-memo-text" type="button" class="py-1.5 rounded-lg text-xs font-extrabold text-slate-500">📝
-            テキストメモ</button>
+          <button id="tab-memo-draw" type="button" class="py-1.5 rounded-lg text-xs font-extrabold bg-white text-indigo-700 shadow-sm">✏️ 手書きキャンバス</button>
+          <button id="tab-memo-text" type="button" class="py-1.5 rounded-lg text-xs font-extrabold text-slate-500">📝 テキストメモ</button>
         </div>
 
         <div id="memo-draw-panel" class="space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <button data-pen="#1e293b"
-                class="pen-btn w-7 h-7 rounded-full bg-slate-800 ring-2 ring-offset-2 ring-indigo-500"></button>
+              <button data-pen="#1e293b" class="pen-btn w-7 h-7 rounded-full bg-slate-800 ring-2 ring-offset-2 ring-indigo-500"></button>
               <button data-pen="#ef4444" class="pen-btn w-7 h-7 rounded-full bg-red-500"></button>
               <button data-pen="#2563eb" class="pen-btn w-7 h-7 rounded-full bg-blue-600"></button>
             </div>
             <div class="flex items-center gap-1.5">
-              <button id="btn-canvas-undo" type="button"
-                class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-extrabold active:scale-95">↩
-                1手戻す</button>
-              <button id="btn-canvas-clear" type="button"
-                class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-xs font-extrabold active:scale-95">🗑
-                全消去</button>
+              <button id="btn-canvas-undo" type="button" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-extrabold active:scale-95">↩ 1手戻す</button>
+              <button id="btn-canvas-clear" type="button" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-xs font-extrabold active:scale-95">🗑 全消去</button>
             </div>
           </div>
           <div class="w-full h-56 rounded-2xl border-2 border-slate-200 overflow-hidden bg-white">
@@ -567,40 +470,32 @@
         </div>
 
         <div id="memo-text-panel" class="hidden space-y-2">
-          <textarea id="memo-textarea" rows="8" placeholder="式やキーワードを自由にメモ（自動保存されます）..."
-            class="w-full rounded-2xl border-2 border-slate-200 p-3 text-sm font-bold text-slate-800 focus:outline-none focus:border-indigo-400 resize-none"></textarea>
+          <textarea id="memo-textarea" rows="8" placeholder="式やキーワードを自由にメモ（自動保存されます）..." class="w-full rounded-2xl border-2 border-slate-200 p-3 text-sm font-bold text-slate-800 focus:outline-none focus:border-indigo-400 resize-none"></textarea>
           <div class="flex justify-end">
-            <button id="btn-text-clear" type="button"
-              class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-xs font-extrabold">テキストをクリア</button>
+            <button id="btn-text-clear" type="button" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-xs font-extrabold">テキストをクリア</button>
           </div>
         </div>
       </div>
     </div>
 
     <!-- モーダル：PWA装備ガイド -->
-    <div id="pwa-modal-backdrop"
-      class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <div
-        class="w-full max-w-[390px] bg-white rounded-3xl p-5 shadow-2xl max-h-[85dvh] overflow-y-auto space-y-4 animate-pop">
+    <div id="pwa-modal-backdrop" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="w-full max-w-[390px] bg-white rounded-3xl p-5 shadow-2xl max-h-[85dvh] overflow-y-auto space-y-4 animate-pop">
         <div class="flex items-center justify-between">
           <h3 class="text-base font-black text-slate-800">📲 iPhoneアプリ化ガイド</h3>
-          <button id="btn-close-pwa" type="button"
-            class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-black flex items-center justify-center">✕</button>
+          <button id="btn-close-pwa" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-black flex items-center justify-center">✕</button>
         </div>
 
         <div class="flex items-center gap-3.5 bg-slate-50 border border-slate-200 rounded-2xl p-3">
           <img id="pwa-icon-preview" alt="アプリアイコン" class="w-16 h-16 rounded-2xl shadow-md shrink-0">
           <div class="space-y-1 min-w-0">
             <p class="text-xs font-black text-slate-800">専用アイコン自動生成済</p>
-            <div id="pwa-mode-status"
-              class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800">
-              判定中...</div>
+            <div id="pwa-mode-status" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-800">判定中...</div>
             <p class="text-[10px] font-bold text-slate-500">180×180 PNG (apple-touch-icon)</p>
           </div>
         </div>
 
-        <button id="btn-download-icon" type="button"
-          class="w-full py-2.5 rounded-xl bg-sky-50 border-2 border-sky-200 text-sky-700 font-extrabold text-xs active:scale-95 transition">
+        <button id="btn-download-icon" type="button" class="w-full py-2.5 rounded-xl bg-sky-50 border-2 border-sky-200 text-sky-700 font-extrabold text-xs active:scale-95 transition">
           ⬇️ apple-touch-icon.png をダウンロード
         </button>
 
@@ -617,6 +512,57 @@
             <p class="font-black text-slate-800 mb-1">📅 毎日0時に自動で日替わり</p>
             <p>ホーム画面アイコンから開くだけで、毎日新しい10問とスタンプが自動更新されます。</p>
           </div>
+          <div class="bg-sky-50 border border-sky-200 rounded-xl p-3 space-y-1">
+            <p class="font-black text-sky-800">🐧 ペンギン画像の配置ガイド（GitHub）</p>
+            <p>1. リポジトリ <code class="bg-white px-1 rounded">itPasRevenge</code> に <code class="bg-white px-1 rounded">index.html</code> と同じ階層で配置します。</p>
+            <p>2. 通常画像は <code class="bg-white px-1 rounded">penguin_normal.png</code>、怒り画像は <code class="bg-white px-1 rounded">penguin_angry.png</code> にリネーム！</p>
+            <p>3. 画像がまだ無い環境でも、自動で可愛いSVGペンギンが表示されます。</p>
+          </div>
+        </div>
+
+        <!-- 怒りペンギン動作テストボタン -->
+        <div class="pt-1 border-t border-slate-200 space-y-2">
+          <p class="text-[11px] font-black text-rose-600">😠 サボりお叱りモーダル 動作テスト</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btn-demo-scold-1" type="button" class="py-2 rounded-xl bg-rose-50 border-2 border-rose-200 text-rose-700 font-extrabold text-xs active:scale-95 transition">
+              😠 1日サボりテスト
+            </button>
+            <button id="btn-demo-scold-3" type="button" class="py-2 rounded-xl bg-orange-50 border-2 border-orange-200 text-orange-700 font-extrabold text-xs active:scale-95 transition">
+              💢 3日サボりテスト
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- モーダル：サボり検知＆怒りペンギンお叱りモーダル -->
+    <div id="scold-modal-backdrop" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="w-full max-w-[380px] bg-white rounded-3xl border-4 border-rose-500 p-5 text-center shadow-2xl space-y-4 animate-pop relative overflow-hidden">
+        <!-- 💢 バッジ -->
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-100 border border-rose-300 text-rose-700 text-xs font-black">
+          <span>💢</span><span id="scold-days-badge">1日サボり検知！</span>
+        </div>
+
+        <!-- 震える怒りペンギン＋赤いオーラ -->
+        <div class="relative w-32 h-32 mx-auto my-1">
+          <div id="scold-avatar-wrap" class="w-32 h-32 rounded-full bg-gradient-to-br from-rose-100 to-orange-100 border-4 border-rose-500 flex items-center justify-center overflow-hidden animate-aura animate-angry">
+            <img id="scold-penguin-img" src="./penguin_angry.png" alt="怒るITパスリペンギン" class="w-full h-full object-cover" onerror="window.handlePenguinImgError(this, 'angry', 'w-28 h-28')">
+          </div>
+          <span class="absolute -top-1 -right-1 text-3xl drop-shadow">💢</span>
+        </div>
+
+        <div class="space-y-2">
+          <h2 id="scold-title" class="text-xl font-black text-rose-600 leading-tight">コラァ！！サボったでしょ！！</h2>
+          <p id="scold-message" class="text-sm font-extrabold text-slate-700 leading-relaxed bg-rose-50 border border-rose-200 rounded-2xl p-3.5 text-left"></p>
+        </div>
+
+        <div class="space-y-2.5 pt-1">
+          <button id="btn-scold-cta" type="button" class="w-full min-h-[54px] rounded-2xl font-black text-sm duo-btn duo-orange flex items-center justify-center gap-1.5">
+            <span>ごめんなさい！今すぐ今日の10問をやる🔥</span>
+          </button>
+          <button id="btn-scold-later" type="button" class="w-full py-2 text-xs font-bold text-slate-400 hover:text-slate-600 transition">
+            あとでやる（ペンギンがジッと見てます…）
+          </button>
         </div>
       </div>
     </div>
@@ -1368,6 +1314,8 @@
      *************************************************************************/
     const STORAGE_KEYS = {
       START_DATE: 'ipas_daily_v65_start_date',
+      LAST_STUDY_DATE: 'ipas_daily_v65_last_study_date',
+      LAST_SCOLD_DATE: 'ipas_daily_v65_last_scold_date',
       ANSWERED: 'ipas_daily_v65_answered',
       REVIEW: 'ipas_daily_v65_review',
       DAY_STAMPS: 'ipas_daily_v65_day_stamps',       // { 1: { score: 9, total: 10 }, ... }
@@ -1408,7 +1356,7 @@
       let startStr = localStorage.getItem(STORAGE_KEYS.START_DATE);
       if (!startStr) {
         startStr = todayStr;
-        try { localStorage.setItem(STORAGE_KEYS.START_DATE, startStr); } catch (e) { }
+        try { localStorage.setItem(STORAGE_KEYS.START_DATE, startStr); } catch (e) {}
       }
       const startMs = new Date(startStr + 'T00:00:00').getTime();
       const todayMs = new Date(todayStr + 'T00:00:00').getTime();
@@ -1459,7 +1407,7 @@
         localStorage.setItem(STORAGE_KEYS.DAY_STAMPS, JSON.stringify(state.dayStamps));
         localStorage.setItem(STORAGE_KEYS.COMPLETED_DATES, JSON.stringify([...state.completedDates]));
         localStorage.setItem(STORAGE_KEYS.SOUND, String(state.soundOn));
-      } catch (e) { }
+      } catch (e) {}
     }
 
     /*************************************************************************
@@ -1504,8 +1452,128 @@
           playTone(175, now + 0.11, 0.20, 'sawtooth', 0.09);
         } else if (kind === 'complete') {
           [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, now + i * 0.08, 0.24, 'triangle', 0.15));
+        } else if (kind === 'scold') {
+          // 厳しい警告音→やる気スイッチ音
+          playTone(220, now, 0.12, 'sawtooth', 0.11);
+          playTone(196, now + 0.13, 0.15, 'sawtooth', 0.11);
+          playTone(523.25, now + 0.30, 0.12, 'triangle', 0.14);
+          playTone(659.25, now + 0.40, 0.22, 'triangle', 0.16);
         }
-      } catch (e) { }
+      } catch (e) {}
+    }
+
+    /*************************************************************************
+     * 3.5. マスコット「ITパスリペンギン」SVGフォールバック＆サボり検知
+     *************************************************************************/
+    function getNormalPenguinSvg(sizeClass = 'w-10 h-10') {
+      return `
+        <svg viewBox="0 0 120 120" class="${sizeClass}" xmlns="http://www.w3.org/2000/svg" aria-label="ITパスリペンギン">
+          <circle cx="60" cy="60" r="56" fill="#E0F2FE"/>
+          <!-- 体＆青い法被 -->
+          <ellipse cx="60" cy="82" rx="34" ry="30" fill="#2B3445"/>
+          <path d="M26 70 Q32 58 46 62 L46 105 Q30 102 24 90 Z" fill="#2F80C8" stroke="#2B3445" stroke-width="3"/>
+          <path d="M94 70 Q88 58 74 62 L74 105 Q90 102 96 90 Z" fill="#2F80C8" stroke="#2B3445" stroke-width="3"/>
+          <ellipse cx="60" cy="86" rx="20" ry="22" fill="#FFFFFF"/>
+          <!-- 頭 -->
+          <circle cx="60" cy="46" r="28" fill="#2B3445"/>
+          <path d="M40 44 Q40 28 53 32 Q60 36 60 40 Q60 36 67 32 Q80 28 80 44 Q80 65 60 66 Q40 65 40 44 Z" fill="#FFFFFF"/>
+          <!-- 赤い鉢巻 -->
+          <path d="M32 34 Q60 22 88 34 L86 43 Q60 32 34 43 Z" fill="#D94436" stroke="#2B3445" stroke-width="2.5"/>
+          <path d="M87 37 L102 31 L98 42 Z" fill="#D94436" stroke="#2B3445" stroke-width="2"/>
+          <!-- 笑顔の目＆チーク -->
+          <circle cx="49" cy="46" r="4.5" fill="#2B3445"/>
+          <circle cx="47.5" cy="44.5" r="1.6" fill="#FFFFFF"/>
+          <circle cx="71" cy="46" r="4.5" fill="#2B3445"/>
+          <circle cx="69.5" cy="44.5" r="1.6" fill="#FFFFFF"/>
+          <ellipse cx="42" cy="53" rx="4.5" ry="2.5" fill="#FCA5A5" opacity="0.8"/>
+          <ellipse cx="78" cy="53" rx="4.5" ry="2.5" fill="#FCA5A5" opacity="0.8"/>
+          <!-- くちばし -->
+          <path d="M53 52 Q60 47 67 52 Q60 62 53 52 Z" fill="#F4A93B" stroke="#2B3445" stroke-width="2"/>
+          <!-- キラキラ -->
+          <path d="M18 24 L21 16 L24 24 L32 27 L24 30 L21 38 L18 30 L10 27 Z" fill="#F4A93B"/>
+        </svg>`;
+    }
+
+    function getAngryPenguinSvg(sizeClass = 'w-28 h-28') {
+      return `
+        <svg viewBox="0 0 120 120" class="${sizeClass}" xmlns="http://www.w3.org/2000/svg" aria-label="怒るITパスリペンギン">
+          <circle cx="60" cy="60" r="56" fill="#FEE2E2"/>
+          <!-- 怒り湯気 -->
+          <path d="M22 30 Q18 20 26 14" stroke="#EF4444" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <path d="M98 30 Q102 20 94 14" stroke="#EF4444" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <!-- 体＆青い法被 -->
+          <ellipse cx="60" cy="84" rx="34" ry="28" fill="#2B3445"/>
+          <path d="M26 72 Q32 60 46 64 L46 105 Q30 102 24 90 Z" fill="#2F80C8" stroke="#2B3445" stroke-width="3"/>
+          <path d="M94 72 Q88 60 74 64 L74 105 Q90 102 96 90 Z" fill="#2F80C8" stroke="#2B3445" stroke-width="3"/>
+          <ellipse cx="60" cy="88" rx="20" ry="20" fill="#FFFFFF"/>
+          <!-- 頭 -->
+          <circle cx="60" cy="48" r="28" fill="#2B3445"/>
+          <path d="M40 46 Q40 30 53 34 Q60 38 60 42 Q60 38 67 34 Q80 30 80 46 Q80 67 60 68 Q40 67 40 46 Z" fill="#FFFFFF"/>
+          <!-- 赤い鉢巻 -->
+          <path d="M32 35 Q60 23 88 35 L86 44 Q60 33 34 44 Z" fill="#D94436" stroke="#2B3445" stroke-width="2.5"/>
+          <path d="M87 38 L104 30 L100 43 Z" fill="#D94436" stroke="#2B3445" stroke-width="2"/>
+          <!-- 怒り眉＆目 -->
+          <circle cx="49" cy="49" r="4.2" fill="#2B3445"/>
+          <circle cx="71" cy="49" r="4.2" fill="#2B3445"/>
+          <line x1="41" y1="42" x2="55" y2="47" stroke="#2B3445" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="79" y1="42" x2="65" y2="47" stroke="#2B3445" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- 怒りくちばし -->
+          <path d="M51 58 Q60 50 69 58 L60 65 Z" fill="#F4A93B" stroke="#2B3445" stroke-width="2.2"/>
+          <!-- 💢マーク -->
+          <g stroke="#DC2626" stroke-width="3" fill="none" stroke-linecap="round">
+            <path d="M82 20 Q87 24 82 28"/>
+            <path d="M92 20 Q87 24 92 28"/>
+            <path d="M84 18 Q87 22 90 18"/>
+            <path d="M84 30 Q87 26 90 30"/>
+          </g>
+        </svg>`;
+    }
+
+    window.handlePenguinImgError = function(imgEl, type, sizeClass) {
+      if (!imgEl || !imgEl.parentElement) return;
+      imgEl.onerror = null;
+      imgEl.outerHTML = type === 'angry' ? getAngryPenguinSvg(sizeClass) : getNormalPenguinSvg(sizeClass);
+    };
+
+    function openScoldModal(daysMissed, isDemo = false) {
+      const badge = document.getElementById('scold-days-badge');
+      const title = document.getElementById('scold-title');
+      const msg = document.getElementById('scold-message');
+
+      badge.textContent = isDemo ? `【テスト】${daysMissed}日サボり検知！` : `${daysMissed}日サボり検知！`;
+
+      if (daysMissed === 1) {
+        title.textContent = 'コラァ！！昨日サボったでしょ！！';
+        msg.textContent = 'コラァ！！昨日1日サボったでしょ！！せっかく覚えたISO規格が逃げちゃうよ！今日すぐ取り戻すぞ！';
+      } else if (daysMissed === 2) {
+        title.textContent = '2日も道場を留守にするなんて…！';
+        msg.textContent = '2日も道場を留守にするなんて…！650点突破のリベンジ、忘れてないよね！？今すぐ10問やって挽回しよう！';
+      } else {
+        title.textContent = `${daysMissed}日ぶり！？本気で怒ってます💢`;
+        msg.textContent = `${daysMissed}日ぶり！？ペンギンコーチ、本気で怒ってます💢 でも戻ってきてくれて偉い！まずは1問だけ解いて勘を取り戻そう！`;
+      }
+
+      document.getElementById('scold-modal-backdrop').classList.remove('hidden');
+      playSound('scold');
+    }
+
+    function checkMissedDayAndScold() {
+      try {
+        const lastStudy = localStorage.getItem(STORAGE_KEYS.LAST_STUDY_DATE);
+        if (!lastStudy) return; // 初回起動時は怒らない
+        const todayStr = getLocalDateStr();
+        const lastScold = localStorage.getItem(STORAGE_KEYS.LAST_SCOLD_DATE);
+        if (lastScold === todayStr) return; // 今日は既に表示済み
+
+        const lastMs = new Date(lastStudy + 'T00:00:00').getTime();
+        const todayMs = new Date(todayStr + 'T00:00:00').getTime();
+        const dateDiff = Math.floor((todayMs - lastMs) / 86400000);
+        const daysMissed = dateDiff - 1; // 昨日サボった = dateDiffが2以上 → daysMissed >= 1
+
+        if (daysMissed >= 1) {
+          openScoldModal(daysMissed, false);
+        }
+      } catch (e) {}
     }
 
     /*************************************************************************
@@ -1521,7 +1589,7 @@
     }
 
     function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
     }
 
     let toastTimer = null;
@@ -1535,8 +1603,23 @@
 
     function renderDashboard() {
       // 全体進捗＆ストリーク
+      const streak = computeStreakDays();
       document.getElementById('total-progress-label').textContent = `クリア済み ${state.answeredIds.size}/${QUESTIONS.length}問`;
-      document.getElementById('streak-days').textContent = `${computeStreakDays()}日`;
+      document.getElementById('streak-days').textContent = `${streak}日`;
+
+      // ペンギンコーチのひとこと更新
+      const coachMsg = document.getElementById('coach-message');
+      if (coachMsg) {
+        if (state.answeredIds.size >= QUESTIONS.length) {
+          coachMsg.textContent = '全50問コンプリート済！苦手復習と計算特化で650点超えを盤石にしよう！';
+        } else if (streak >= 3) {
+          coachMsg.textContent = `${streak}日連続の継続、最高だよ！このペースなら650点突破は確実だ！`;
+        } else if (state.answeredIds.size > 0) {
+          coachMsg.textContent = `現在 ${state.answeredIds.size}/50問クリア！今日も10問コツコツ積み上げよう！`;
+        } else {
+          coachMsg.textContent = '今日も10問コツコツいこう！650点突破は目前だよ！';
+        }
+      }
 
       // 苦手バッジ
       const revBadge = document.getElementById('review-badge');
@@ -1557,12 +1640,13 @@
 
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `relative rounded-xl py-1.5 px-1 border-2 text-center transition active:scale-95 ${isActive
+        btn.className = `relative rounded-xl py-1.5 px-1 border-2 text-center transition active:scale-95 ${
+          isActive
             ? 'bg-emerald-50 border-emerald-500 shadow-sm'
             : stamp
               ? 'bg-amber-50/70 border-amber-300'
               : 'bg-slate-50 border-slate-200'
-          }`;
+        }`;
 
         btn.innerHTML = `
           ${isToday ? '<span class="absolute -top-2 left-1/2 -translate-x-1/2 px-1.5 py-0.2 rounded-full bg-orange-500 text-white text-[8px] font-black tracking-tighter leading-tight">TODAY</span>' : ''}
@@ -1768,6 +1852,9 @@
       const chosen = state.currentShuffledChoices[selectedIdx];
       const isCorrect = chosen.isCorrect;
 
+      // 1問でも解いたら最終学習日を更新（翌日のサボり判定用）
+      try { localStorage.setItem(STORAGE_KEYS.LAST_STUDY_DATE, getLocalDateStr()); } catch (e) {}
+
       state.answeredIds.add(q.id);
       if (isCorrect) {
         state.sessionCorrect++;
@@ -1852,7 +1939,9 @@
       const score100 = Math.round((state.sessionCorrect / total) * 100);
 
       // 今日の学習完了日を記録（ストリーク加算）
-      state.completedDates.add(getLocalDateStr());
+      const todayStr = getLocalDateStr();
+      state.completedDates.add(todayStr);
+      try { localStorage.setItem(STORAGE_KEYS.LAST_STUDY_DATE, todayStr); } catch (e) {}
 
       // Dayパック完了時はスタンプを記録
       const stampBadge = document.getElementById('complete-stamp-badge');
@@ -1874,15 +1963,24 @@
       document.getElementById('complete-title').textContent = state.mode === 'daily' ? `Day ${state.activeDay} クリア！` : 'セッション完了！';
       document.getElementById('complete-subtitle').textContent = `連続学習 ${computeStreakDays()}日目・全50問中 ${state.answeredIds.size}問クリア`;
 
+      // 結果画面のペンギン表情切替
+      const mascotWrap = document.getElementById('complete-mascot-wrap');
+      if (mascotWrap) {
+        if (score100 >= 60) {
+          mascotWrap.className = 'w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-sky-50 to-emerald-50 border-4 border-emerald-200 flex items-center justify-center overflow-hidden shadow-md';
+          mascotWrap.innerHTML = `<img src="./penguin_normal.png" alt="ITパスリペンギン" class="w-full h-full object-cover" onerror="window.handlePenguinImgError(this, 'normal', 'w-20 h-20')">`;
+        } else {
+          mascotWrap.className = 'w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-rose-50 to-orange-50 border-4 border-rose-300 flex items-center justify-center overflow-hidden shadow-md';
+          mascotWrap.innerHTML = `<img src="./penguin_angry.png" alt="気合を入れるITパスリペンギン" class="w-full h-full object-cover" onerror="window.handlePenguinImgError(this, 'angry', 'w-20 h-20')">`;
+        }
+      }
+
       let comment = '';
       if (score100 === 100) {
-        document.getElementById('complete-emoji').textContent = '🏆';
         comment = '100点満点パーフェクト！最新シラバスVer.6.5のひっかけも見事に攻略しました。この調子で余裕の650点超えを狙いましょう！';
       } else if (score100 >= 70) {
-        document.getElementById('complete-emoji').textContent = '🌟';
         comment = '合格圏内の素晴らしい仕上がりです！間違えた問題だけ「今すぐ即リベンジ」で潰しておけば、さらに盤石になります。';
       } else {
-        document.getElementById('complete-emoji').textContent = '💪';
         comment = '本番前に弱点を見つけられて大収穫です！「3秒で見分けるコツ」を思い出しながら即リベンジで一気に定着させましょう！';
       }
       document.getElementById('complete-comment').textContent = comment;
@@ -1933,7 +2031,7 @@
           const res = Number((v / 100).toPrecision(12));
           calcState.expr = String(res); calcState.display = String(res);
           updateCalcUI(`${v}% =`);
-        } catch (e) { }
+        } catch (e) {}
         return;
       }
       if (key === '=') {
@@ -2134,14 +2232,14 @@
       const memoTextarea = document.getElementById('memo-textarea');
       memoTextarea.value = localStorage.getItem(STORAGE_KEYS.TEXT_MEMO) || '';
       memoTextarea.addEventListener('input', () => {
-        try { localStorage.setItem(STORAGE_KEYS.TEXT_MEMO, memoTextarea.value); } catch (e) { }
+        try { localStorage.setItem(STORAGE_KEYS.TEXT_MEMO, memoTextarea.value); } catch (e) {}
       });
 
       document.getElementById('btn-calc-to-memo').addEventListener('click', () => {
         const hist = document.getElementById('calc-history').textContent;
         const line = hist ? `${hist} ${calcState.display}` : calcState.display;
         memoTextarea.value = memoTextarea.value ? `${memoTextarea.value}\n${line}` : line;
-        try { localStorage.setItem(STORAGE_KEYS.TEXT_MEMO, memoTextarea.value); } catch (e) { }
+        try { localStorage.setItem(STORAGE_KEYS.TEXT_MEMO, memoTextarea.value); } catch (e) {}
         showToast('📝 計算結果をテキストメモに転記しました');
       });
 
@@ -2174,7 +2272,7 @@
       document.getElementById('btn-canvas-clear').addEventListener('click', () => { strokes = []; redrawCanvas(); });
       document.getElementById('btn-text-clear').addEventListener('click', () => {
         memoTextarea.value = '';
-        try { localStorage.setItem(STORAGE_KEYS.TEXT_MEMO, ''); } catch (e) { }
+        try { localStorage.setItem(STORAGE_KEYS.TEXT_MEMO, ''); } catch (e) {}
       });
 
       // PWAガイド
@@ -2198,14 +2296,40 @@
         a.click();
         showToast('⬇️ アイコンをダウンロードしました');
       });
+
+      // 怒りペンギンお叱りモーダル＆テストボタン
+      const scoldModal = document.getElementById('scold-modal-backdrop');
+      document.getElementById('btn-angry-demo').addEventListener('click', () => openScoldModal(1, true));
+      document.getElementById('btn-demo-scold-1').addEventListener('click', () => {
+        pwaModal.classList.add('hidden');
+        openScoldModal(1, true);
+      });
+      document.getElementById('btn-demo-scold-3').addEventListener('click', () => {
+        pwaModal.classList.add('hidden');
+        openScoldModal(3, true);
+      });
+
+      document.getElementById('btn-scold-cta').addEventListener('click', () => {
+        try { localStorage.setItem(STORAGE_KEYS.LAST_SCOLD_DATE, getLocalDateStr()); } catch (e) {}
+        scoldModal.classList.add('hidden');
+        state.activeDay = state.todayDay;
+        startMode('daily');
+        showToast('🔥 よく戻ってきた！今日の10問スタート！');
+      });
+
+      document.getElementById('btn-scold-later').addEventListener('click', () => {
+        try { localStorage.setItem(STORAGE_KEYS.LAST_SCOLD_DATE, getLocalDateStr()); } catch (e) {}
+        scoldModal.classList.add('hidden');
+        showToast('🐧 ペンギンがジッと見てます…');
+      });
     }
 
     window.addEventListener('DOMContentLoaded', () => {
       loadStorage();
       initEvents();
       startMode('daily');
+      checkMissedDayAndScold();
     });
   </script>
 </body>
-
 </html>
