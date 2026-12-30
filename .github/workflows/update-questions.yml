@@ -31,7 +31,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           # 必要に応じて変更可（例: gemini-3.5-flash-lite）
-          # GEMINI_MODEL: gemini-3.5-flash-lite
+          GEMINI_MODEL: gemini-3.5-flash-lite
         run: python scripts/generate_questions.py
 
       - name: Commit and push updated JSON
