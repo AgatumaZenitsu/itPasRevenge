@@ -323,31 +323,72 @@
 
     .scold-figure {
       flex: 1 1 0;
-      min-height: 140px;
+      min-height: 190px;
+      margin: 0 -14px;
       display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .scold-zoom {
+      width: 100%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
     }
 
-    .scold-zoom,
-    .scold-tremble {
+    .scold-video-box {
+      position: relative;
+      width: min(94vw, 480px);
+      aspect-ratio: 16 / 9;
+      min-height: 0;
+      max-height: 60vh;
+      max-height: 60dvh;
+    }
+
+    .scold-video {
+      display: block;
       width: 100%;
       height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      object-fit: contain;
+      border-radius: 18px;
+      background: #140303;
+      box-shadow: 0 0 22px rgba(248, 113, 113, 0.8);
+      cursor: pointer;
+    }
+
+    .scold-figure.is-fallback .scold-zoom {
+      flex: 1 1 0;
+    }
+
+    .scold-figure.is-fallback .scold-video-box,
+    .scold-figure.is-fallback #btn-scold-sound {
+      display: none;
     }
 
     .scold-tremble {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
       filter: drop-shadow(0 0 20px rgba(248, 113, 113, 0.85));
+    }
+
+    .scold-figure.is-fallback .scold-tremble {
+      display: flex;
     }
 
     .scold-penguin-art {
       width: min(92vw, 460px);
       max-width: 100%;
       height: 100%;
-      max-height: 62vh;
-      max-height: 62dvh;
+      max-height: 60vh;
+      max-height: 60dvh;
       object-fit: contain;
     }
 
@@ -483,10 +524,27 @@
       }
     }
 
+    .scold-play .scold-video {
+      animation: scoldVideoGlow 1.4s ease-in-out infinite;
+    }
+
+    @keyframes scoldVideoGlow {
+
+      0%,
+      100% {
+        box-shadow: 0 0 14px rgba(248, 113, 113, 0.65);
+      }
+
+      50% {
+        box-shadow: 0 0 38px 6px rgba(255, 40, 40, 1);
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
 
       .scold-play .scold-rays,
       .scold-play .scold-zoom,
+      .scold-play .scold-video,
       .scold-play .scold-tremble,
       .scold-play .scold-stamp {
         animation: none;
@@ -1109,13 +1167,22 @@
           <div class="scold-stamp shrink-0 mr-1">喝!!</div>
         </div>
 
-        <div class="scold-figure">
+        <div id="scold-figure" class="scold-figure">
           <div class="scold-zoom">
-            <div class="scold-tremble">
-              <img id="scold-penguin-img" src="./penguin_angry.png" alt="怒るITパスリペンギン" class="scold-penguin-art"
-                onerror="window.handlePenguinImgError(this, 'angry', 'scold-penguin-art')">
+            <div class="scold-video-box">
+              <video id="angry-video" class="scold-video" src="./penguin_angry.mp4" playsinline webkit-playsinline loop
+                preload="none" aria-label="怒るITパスリペンギンの動画（タップで再生・一時停止）"></video>
+              <span id="scold-sound-badge"
+                class="absolute left-2 bottom-2 px-2.5 py-1 rounded-full bg-black/70 text-white text-[11px] font-black pointer-events-none">▶
+                タップで再生</span>
             </div>
+            <!-- 動画が使えない時の画像（必要になった時だけ読み込む） -->
+            <div id="scold-fallback" class="scold-tremble"></div>
           </div>
+          <button id="btn-scold-sound" type="button"
+            class="shrink-0 min-h-[50px] px-6 rounded-full bg-amber-300 text-slate-900 text-sm font-black shadow-lg active:scale-95 transition">
+            🔊 声を聞く（頭から再生）
+          </button>
         </div>
 
         <div class="shrink-0 bg-white rounded-2xl border-4 border-rose-500 px-3.5 py-2.5 shadow-2xl">
@@ -2291,6 +2358,66 @@
     /*************************************************************************
      * 3.5. マスコット「ITパスリペンギン」SVGフォールバック＆サボり検知
      *************************************************************************/
+    let scoldPlayId = 0; // 閉じた後に届く古い play() の失敗を無視するための世代番号
+
+    function playAngryVideo(withSound) {
+      const video = document.getElementById('angry-video');
+      const playId = ++scoldPlayId;
+      video.muted = !withSound;
+      const played = video.play();
+      if (played) {
+        played.catch(err => {
+          // 音声付き再生がブロックされた場合のみ消音でやり直す
+          if (playId !== scoldPlayId || video.muted || err.name !== 'NotAllowedError') return;
+          video.muted = true;
+          video.play().catch(() => { });
+        });
+      }
+      updateScoldVideoUi();
+    }
+
+    function updateScoldVideoUi() {
+      const video = document.getElementById('angry-video');
+      const audible = !video.paused && !video.muted;
+      document.getElementById('btn-scold-sound').textContent = audible ? '🔇 消音にする' : '🔊 声を聞く（頭から再生）';
+      document.getElementById('scold-sound-badge').textContent =
+        video.paused ? '▶ タップで再生' : (video.muted ? '🔇 消音中・タップで声' : '🔊 音声ON');
+    }
+
+    function showScoldFallback() {
+      document.getElementById('scold-figure').classList.add('is-fallback');
+      const holder = document.getElementById('scold-fallback');
+      if (!holder.firstElementChild) {
+        holder.innerHTML = `<img src="./penguin_angry.png" alt="怒るITパスリペンギン" class="scold-penguin-art" onerror="window.handlePenguinImgError(this, 'angry', 'scold-penguin-art')">`;
+      }
+      if (!document.getElementById('scold-modal-backdrop').classList.contains('hidden')) playScoldSound();
+    }
+
+    function initScoldVideo() {
+      const video = document.getElementById('angry-video');
+      video.addEventListener('error', showScoldFallback);
+      ['play', 'pause', 'volumechange'].forEach(type => video.addEventListener(type, updateScoldVideoUi));
+      video.addEventListener('click', () => {
+        if (video.muted) {
+          video.currentTime = 0;
+          playAngryVideo(true);
+        } else if (video.paused) {
+          playAngryVideo(true);
+        } else {
+          video.pause();
+        }
+      });
+      document.getElementById('btn-scold-sound').addEventListener('click', () => {
+        if (!video.muted && !video.paused) {
+          video.muted = true;
+          return;
+        }
+        video.muted = false;
+        video.currentTime = 0;
+        playAngryVideo(true);
+      });
+    }
+
     function openScoldModal(daysMissed, isDemo = false) {
       const badge = document.getElementById('scold-days-badge');
       const title = document.getElementById('scold-title');
@@ -2322,7 +2449,24 @@
       stage.classList.add('scold-play');
       document.documentElement.style.overflow = 'hidden';
 
-      playScoldSound();
+      const video = document.getElementById('angry-video');
+      if (!video.poster) {
+        // 読み込み中に表示する怒りペンギン（通信なし）
+        const svg = getAngryPenguinSvg('').trim().replace('<svg ', '<svg width="720" height="720" ');
+        video.poster = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      }
+      if (video.error) {
+        // 前回失敗していたら再読み込みを試す
+        document.getElementById('scold-figure').classList.remove('is-fallback');
+        video.load();
+      }
+      video.currentTime = 0;
+      // isDemo はボタン操作の直後なので音声付き再生を試せる（起動時の自動表示は消音）
+      const withSound = isDemo && state.soundOn;
+      if (withSound) {
+        try { getAudioCtx(); } catch (e) { } // 動画が使えない時の効果音を操作中に有効化
+      }
+      playAngryVideo(withSound);
       try {
         if (navigator.vibrate) navigator.vibrate([150, 60, 220]);
       } catch (e) { }
@@ -2330,6 +2474,10 @@
 
     function closeScoldModal() {
       const stage = document.getElementById('scold-modal-backdrop');
+      const video = document.getElementById('angry-video');
+      scoldPlayId++;
+      video.pause();
+      video.currentTime = 0;
       stage.classList.add('hidden');
       stage.classList.remove('scold-play');
       document.documentElement.style.overflow = '';
@@ -3099,6 +3247,7 @@
       });
 
       // 怒りペンギンお叱りモーダル＆テストボタン
+      initScoldVideo();
       document.getElementById('btn-angry-demo').addEventListener('click', () => openScoldModal(1, true));
       document.getElementById('btn-demo-scold-1').addEventListener('click', () => {
         pwaModal.classList.add('hidden');
