@@ -271,6 +271,85 @@
       border-radius: 3px;
     }
   </style>
+  <script>
+    // <img onerror> ???????????????
+    function getNormalPenguinSvg(sizeClass = 'w-10 h-10') {
+      return `
+        <svg viewBox="0 0 120 120" class="${sizeClass}" xmlns="http://www.w3.org/2000/svg" aria-label="ITパスリペンギン">
+          <circle cx="60" cy="60" r="56" fill="#E0F2FE"/>
+          <!-- 体＆青い法被 -->
+          <ellipse cx="60" cy="82" rx="34" ry="30" fill="#2B3445"/>
+          <path d="M26 70 Q32 58 46 62 L46 105 Q30 102 24 90 Z" fill="#2F80C8" stroke="#2B3445" stroke-width="3"/>
+          <path d="M94 70 Q88 58 74 62 L74 105 Q90 102 96 90 Z" fill="#2F80C8" stroke="#2B3445" stroke-width="3"/>
+          <ellipse cx="60" cy="86" rx="20" ry="22" fill="#FFFFFF"/>
+          <!-- 頭 -->
+          <circle cx="60" cy="46" r="28" fill="#2B3445"/>
+          <path d="M40 44 Q40 28 53 32 Q60 36 60 40 Q60 36 67 32 Q80 28 80 44 Q80 65 60 66 Q40 65 40 44 Z" fill="#FFFFFF"/>
+          <!-- 赤い鉢巻 -->
+          <path d="M32 34 Q60 22 88 34 L86 43 Q60 32 34 43 Z" fill="#D94436" stroke="#2B3445" stroke-width="2.5"/>
+          <path d="M87 37 L102 31 L98 42 Z" fill="#D94436" stroke="#2B3445" stroke-width="2"/>
+          <!-- 笑顔の目＆チーク -->
+          <circle cx="49" cy="46" r="4.5" fill="#2B3445"/>
+          <circle cx="47.5" cy="44.5" r="1.6" fill="#FFFFFF"/>
+          <circle cx="71" cy="46" r="4.5" fill="#2B3445"/>
+          <circle cx="69.5" cy="44.5" r="1.6" fill="#FFFFFF"/>
+          <ellipse cx="42" cy="53" rx="4.5" ry="2.5" fill="#FCA5A5" opacity="0.8"/>
+          <ellipse cx="78" cy="53" rx="4.5" ry="2.5" fill="#FCA5A5" opacity="0.8"/>
+          <!-- くちばし -->
+          <path d="M53 52 Q60 47 67 52 Q60 62 53 52 Z" fill="#F4A93B" stroke="#2B3445" stroke-width="2"/>
+          <!-- キラキラ -->
+          <path d="M18 24 L21 16 L24 24 L32 27 L24 30 L21 38 L18 30 L10 27 Z" fill="#F4A93B"/>
+        </svg>`;
+    }
+
+    function getAngryPenguinSvg(sizeClass = 'w-28 h-28') {
+      return `
+        <svg viewBox="0 0 120 120" class="${sizeClass}" xmlns="http://www.w3.org/2000/svg" aria-label="怒るITパスリペンギン">
+          <circle cx="60" cy="60" r="56" fill="#FEE2E2"/>
+          <!-- 怒り湯気 -->
+          <path d="M22 30 Q18 20 26 14" stroke="#EF4444" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <path d="M98 30 Q102 20 94 14" stroke="#EF4444" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <!-- 体＆青い法被 -->
+          <ellipse cx="60" cy="84" rx="34" ry="28" fill="#2B3445"/>
+          <path d="M26 72 Q32 60 46 64 L46 105 Q30 102 24 90 Z" fill="#2F80C8" stroke="#2B3445" stroke-width="3"/>
+          <path d="M94 72 Q88 60 74 64 L74 105 Q90 102 96 90 Z" fill="#2F80C8" stroke="#2B3445" stroke-width="3"/>
+          <ellipse cx="60" cy="88" rx="20" ry="20" fill="#FFFFFF"/>
+          <!-- 頭 -->
+          <circle cx="60" cy="48" r="28" fill="#2B3445"/>
+          <path d="M40 46 Q40 30 53 34 Q60 38 60 42 Q60 38 67 34 Q80 30 80 46 Q80 67 60 68 Q40 67 40 46 Z" fill="#FFFFFF"/>
+          <!-- 赤い鉢巻 -->
+          <path d="M32 35 Q60 23 88 35 L86 44 Q60 33 34 44 Z" fill="#D94436" stroke="#2B3445" stroke-width="2.5"/>
+          <path d="M87 38 L104 30 L100 43 Z" fill="#D94436" stroke="#2B3445" stroke-width="2"/>
+          <!-- 怒り眉＆目 -->
+          <circle cx="49" cy="49" r="4.2" fill="#2B3445"/>
+          <circle cx="71" cy="49" r="4.2" fill="#2B3445"/>
+          <line x1="41" y1="42" x2="55" y2="47" stroke="#2B3445" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="79" y1="42" x2="65" y2="47" stroke="#2B3445" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- 怒りくちばし -->
+          <path d="M51 58 Q60 50 69 58 L60 65 Z" fill="#F4A93B" stroke="#2B3445" stroke-width="2.2"/>
+          <!-- 💢マーク -->
+          <g stroke="#DC2626" stroke-width="3" fill="none" stroke-linecap="round">
+            <path d="M82 20 Q87 24 82 28"/>
+            <path d="M92 20 Q87 24 92 28"/>
+            <path d="M84 18 Q87 22 90 18"/>
+            <path d="M84 30 Q87 26 90 30"/>
+          </g>
+        </svg>`;
+    }
+
+    window.handlePenguinImgError = function (imgEl, type, sizeClass) {
+      if (!imgEl || !imgEl.parentElement) return;
+      imgEl.onerror = null;
+      imgEl.outerHTML = type === 'angry' ? getAngryPenguinSvg(sizeClass) : getNormalPenguinSvg(sizeClass);
+    };
+
+    // onerror???????????????
+    window.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('img[onerror*="handlePenguinImgError"]').forEach(img => {
+        if (img.complete && img.naturalWidth === 0 && img.onerror) img.onerror();
+      });
+    });
+  </script>
 </head>
 
 <body>
@@ -309,6 +388,12 @@
             📲
           </button>
         </div>
+      </div>
+
+      <!-- 出題ソース表示（AI日次更新 / 内蔵バンク） -->
+      <div class="flex justify-center mb-2.5">
+        <span id="source-badge"
+          class="px-2 py-0.5 rounded-full text-[9px] font-black bg-slate-100 text-slate-500 border border-slate-200">📦 内蔵バンク稼働中</span>
       </div>
 
       <!-- 2段目：5日間スタンプバー（タップで他のDayを先取り・復習可能） -->
@@ -1527,8 +1612,11 @@
       DAY_STAMPS: 'ipas_daily_v65_day_stamps',       // { 1: { score: 9, total: 10 }, ... }
       COMPLETED_DATES: 'ipas_daily_v65_comp_dates',  // ['2026-12-28', ...]
       SOUND: 'ipas_daily_v65_sound',
-      TEXT_MEMO: 'ipas_daily_v65_textmemo'
+      TEXT_MEMO: 'ipas_daily_v65_textmemo',
+      REVIEW_ITEMS: 'ipas_daily_v65_review_items'  // { id: 問題オブジェクト, ... }
     };
+
+    const AI_DAY = 0; // state.activeDay がこの値のときは daily_questions.json の10問
 
     const SYMBOLS = ['ア', 'イ', 'ウ', 'エ'];
 
@@ -1546,6 +1634,9 @@
       soundOn: true,
       answeredIds: new Set(),
       reviewIds: new Set(),
+      reviewItems: {},
+      aiQuestions: null,
+      userNavigated: false,
       dayStamps: {},
       completedDates: new Set()
     };
@@ -1604,6 +1695,12 @@
         state.todayDay = 1;
         state.activeDay = 1;
       }
+      try {
+        const items = JSON.parse(localStorage.getItem(STORAGE_KEYS.REVIEW_ITEMS) || '{}');
+        state.reviewItems = (items && typeof items === 'object') ? items : {};
+      } catch (e) {
+        state.reviewItems = {};
+      }
     }
 
     function saveStorage() {
@@ -1613,7 +1710,112 @@
         localStorage.setItem(STORAGE_KEYS.DAY_STAMPS, JSON.stringify(state.dayStamps));
         localStorage.setItem(STORAGE_KEYS.COMPLETED_DATES, JSON.stringify([...state.completedDates]));
         localStorage.setItem(STORAGE_KEYS.SOUND, String(state.soundOn));
+        const items = {};
+        state.reviewIds.forEach(id => {
+          const q = findQuestion(id);
+          if (q) items[id] = q;
+        });
+        localStorage.setItem(STORAGE_KEYS.REVIEW_ITEMS, JSON.stringify(items));
       } catch (e) { }
+    }
+
+    /*************************************************************************
+     * 2.5. AI日次問題（./daily_questions.json）の読込
+     *************************************************************************/
+    function findQuestion(id) {
+      return QUESTIONS.find(q => q.id === id)
+        || (state.aiQuestions || []).find(q => q.id === id)
+        || state.reviewItems[id];
+    }
+
+    function getReviewQuestions() {
+      const builtIn = QUESTIONS.filter(q => state.reviewIds.has(q.id));
+      const others = [...state.reviewIds]
+        .filter(id => !QUESTIONS.some(q => q.id === id))
+        .map(findQuestion)
+        .filter(Boolean);
+      return builtIn.concat(others);
+    }
+
+    function countClearedBuiltIn() {
+      return QUESTIONS.filter(q => state.answeredIds.has(q.id)).length;
+    }
+
+    // 不正な要素は例外にして、呼び出し元で内蔵バンクへフォールバックさせる
+    function mapDailyQuestion(raw) {
+      const isText = v => typeof v === 'string' && v.trim() !== '';
+      const isTexts = (v, n) => Array.isArray(v) && v.length === n && v.every(isText);
+      if (!raw || !isText(raw.id) || !isText(raw.question) || !isTexts(raw.options, 4)
+        || !isTexts(raw.optionMeanings, 4) || ![0, 1, 2, 3].includes(raw.correctIndex)) {
+        throw new Error('invalid question');
+      }
+      const hints = Array.isArray(raw.hints) ? raw.hints.map(h => String(h)) : [];
+      const hintText = hints[0] || '問題文のキーワードに注目しましょう';
+      // 再生成で同じIDに別の問題が入っても区別できるよう、問題文のハッシュを付ける
+      const hash = [...raw.question].reduce((h, c) => (Math.imul(h, 31) + c.codePointAt(0)) >>> 0, 0);
+      const formula = String(raw.formulaGuide || '').split('\n').map(s => s.trim()).filter(Boolean);
+
+      return {
+        id: `${raw.id}_${hash.toString(36)}`,
+        dayLabel: 'AI日次',
+        category: String(raw.field || 'AI出題'),
+        subtag: 'AI予想', // topicTagは正解の用語になりやすいので回答前は表示しない
+        topicTag: String(raw.topicTag || ''),
+        difficulty: raw.level === '基礎' ? 'basic' : 'mid',
+        isCalc: raw.isCalc === true,
+        text: raw.question,
+        hintText,
+        hintKeyword: [...hintText.matchAll(/[「『]([^」』]{2,})[」』]/g)]
+          .map(m => m[1])
+          .filter(k => raw.question.includes(k)),
+        hintIntent: hints[1] || '選択肢の定義を1つずつ比べてみましょう',
+        formula: formula.length ? formula : undefined,
+        choices: raw.options.map((text, i) => ({
+          text,
+          isCorrect: i === raw.correctIndex,
+          meaning: raw.optionMeanings[i]
+        })),
+        reason: String(raw.reason || ''),
+        tip: String(raw.tip || '')
+      };
+    }
+
+    async function loadDailyQuestions() {
+      try {
+        const now = new Date();
+        const stamp = `${getLocalDateStr(now).replace(/-/g, '')}_${String(now.getHours()).padStart(2, '0')}`;
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 8000);
+        let data;
+        try {
+          const res = await fetch(`./daily_questions.json?t=${stamp}`, { cache: 'no-store', signal: ctrl.signal });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          data = await res.json();
+        } finally {
+          clearTimeout(timer);
+        }
+        if (!data || !Array.isArray(data.questions) || data.questions.length !== 10) {
+          throw new Error('questions must have 10 items');
+        }
+        state.aiQuestions = data.questions.map(mapDailyQuestion);
+
+        const badge = document.getElementById('source-badge');
+        const date = /^\d{4}-\d{2}-\d{2}$/.test(data.date) ? data.date : '';
+        badge.textContent = `🤖 AI日次更新 ${date}`.trim();
+        badge.className = 'px-2 py-0.5 rounded-full text-[9px] font-black bg-indigo-50 text-indigo-700 border border-indigo-200';
+
+        // 解き始めていたり別のセットを選んでいたら、勝手に差し替えない
+        const untouched = !state.userNavigated && state.mode === 'daily' && state.currentIndex === 0
+          && !state.answeredCurrent && state.hintLevel === 0;
+        if (untouched) {
+          state.activeDay = AI_DAY;
+          startMode('daily');
+        } else {
+          showToast('🤖 AIの10問が届きました（📅 今日の10問）');
+        }
+      } catch (e) {
+        console.info('内蔵バンクを使用します:', e.message);
+      }
     }
 
     /*************************************************************************
@@ -1671,76 +1873,6 @@
     /*************************************************************************
      * 3.5. マスコット「ITパスリペンギン」SVGフォールバック＆サボり検知
      *************************************************************************/
-    function getNormalPenguinSvg(sizeClass = 'w-10 h-10') {
-      return `
-        <svg viewBox="0 0 120 120" class="${sizeClass}" xmlns="http://www.w3.org/2000/svg" aria-label="ITパスリペンギン">
-          <circle cx="60" cy="60" r="56" fill="#E0F2FE"/>
-          <!-- 体＆青い法被 -->
-          <ellipse cx="60" cy="82" rx="34" ry="30" fill="#2B3445"/>
-          <path d="M26 70 Q32 58 46 62 L46 105 Q30 102 24 90 Z" fill="#2F80C8" stroke="#2B3445" stroke-width="3"/>
-          <path d="M94 70 Q88 58 74 62 L74 105 Q90 102 96 90 Z" fill="#2F80C8" stroke="#2B3445" stroke-width="3"/>
-          <ellipse cx="60" cy="86" rx="20" ry="22" fill="#FFFFFF"/>
-          <!-- 頭 -->
-          <circle cx="60" cy="46" r="28" fill="#2B3445"/>
-          <path d="M40 44 Q40 28 53 32 Q60 36 60 40 Q60 36 67 32 Q80 28 80 44 Q80 65 60 66 Q40 65 40 44 Z" fill="#FFFFFF"/>
-          <!-- 赤い鉢巻 -->
-          <path d="M32 34 Q60 22 88 34 L86 43 Q60 32 34 43 Z" fill="#D94436" stroke="#2B3445" stroke-width="2.5"/>
-          <path d="M87 37 L102 31 L98 42 Z" fill="#D94436" stroke="#2B3445" stroke-width="2"/>
-          <!-- 笑顔の目＆チーク -->
-          <circle cx="49" cy="46" r="4.5" fill="#2B3445"/>
-          <circle cx="47.5" cy="44.5" r="1.6" fill="#FFFFFF"/>
-          <circle cx="71" cy="46" r="4.5" fill="#2B3445"/>
-          <circle cx="69.5" cy="44.5" r="1.6" fill="#FFFFFF"/>
-          <ellipse cx="42" cy="53" rx="4.5" ry="2.5" fill="#FCA5A5" opacity="0.8"/>
-          <ellipse cx="78" cy="53" rx="4.5" ry="2.5" fill="#FCA5A5" opacity="0.8"/>
-          <!-- くちばし -->
-          <path d="M53 52 Q60 47 67 52 Q60 62 53 52 Z" fill="#F4A93B" stroke="#2B3445" stroke-width="2"/>
-          <!-- キラキラ -->
-          <path d="M18 24 L21 16 L24 24 L32 27 L24 30 L21 38 L18 30 L10 27 Z" fill="#F4A93B"/>
-        </svg>`;
-    }
-
-    function getAngryPenguinSvg(sizeClass = 'w-28 h-28') {
-      return `
-        <svg viewBox="0 0 120 120" class="${sizeClass}" xmlns="http://www.w3.org/2000/svg" aria-label="怒るITパスリペンギン">
-          <circle cx="60" cy="60" r="56" fill="#FEE2E2"/>
-          <!-- 怒り湯気 -->
-          <path d="M22 30 Q18 20 26 14" stroke="#EF4444" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-          <path d="M98 30 Q102 20 94 14" stroke="#EF4444" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-          <!-- 体＆青い法被 -->
-          <ellipse cx="60" cy="84" rx="34" ry="28" fill="#2B3445"/>
-          <path d="M26 72 Q32 60 46 64 L46 105 Q30 102 24 90 Z" fill="#2F80C8" stroke="#2B3445" stroke-width="3"/>
-          <path d="M94 72 Q88 60 74 64 L74 105 Q90 102 96 90 Z" fill="#2F80C8" stroke="#2B3445" stroke-width="3"/>
-          <ellipse cx="60" cy="88" rx="20" ry="20" fill="#FFFFFF"/>
-          <!-- 頭 -->
-          <circle cx="60" cy="48" r="28" fill="#2B3445"/>
-          <path d="M40 46 Q40 30 53 34 Q60 38 60 42 Q60 38 67 34 Q80 30 80 46 Q80 67 60 68 Q40 67 40 46 Z" fill="#FFFFFF"/>
-          <!-- 赤い鉢巻 -->
-          <path d="M32 35 Q60 23 88 35 L86 44 Q60 33 34 44 Z" fill="#D94436" stroke="#2B3445" stroke-width="2.5"/>
-          <path d="M87 38 L104 30 L100 43 Z" fill="#D94436" stroke="#2B3445" stroke-width="2"/>
-          <!-- 怒り眉＆目 -->
-          <circle cx="49" cy="49" r="4.2" fill="#2B3445"/>
-          <circle cx="71" cy="49" r="4.2" fill="#2B3445"/>
-          <line x1="41" y1="42" x2="55" y2="47" stroke="#2B3445" stroke-width="3.5" stroke-linecap="round"/>
-          <line x1="79" y1="42" x2="65" y2="47" stroke="#2B3445" stroke-width="3.5" stroke-linecap="round"/>
-          <!-- 怒りくちばし -->
-          <path d="M51 58 Q60 50 69 58 L60 65 Z" fill="#F4A93B" stroke="#2B3445" stroke-width="2.2"/>
-          <!-- 💢マーク -->
-          <g stroke="#DC2626" stroke-width="3" fill="none" stroke-linecap="round">
-            <path d="M82 20 Q87 24 82 28"/>
-            <path d="M92 20 Q87 24 92 28"/>
-            <path d="M84 18 Q87 22 90 18"/>
-            <path d="M84 30 Q87 26 90 30"/>
-          </g>
-        </svg>`;
-    }
-
-    window.handlePenguinImgError = function (imgEl, type, sizeClass) {
-      if (!imgEl || !imgEl.parentElement) return;
-      imgEl.onerror = null;
-      imgEl.outerHTML = type === 'angry' ? getAngryPenguinSvg(sizeClass) : getNormalPenguinSvg(sizeClass);
-    };
-
     function openScoldModal(daysMissed, isDemo = false) {
       const badge = document.getElementById('scold-days-badge');
       const title = document.getElementById('scold-title');
@@ -1810,18 +1942,19 @@
     function renderDashboard() {
       // 全体進捗＆ストリーク
       const streak = computeStreakDays();
-      document.getElementById('total-progress-label').textContent = `クリア済み ${state.answeredIds.size}/${QUESTIONS.length}問`;
+      const cleared = countClearedBuiltIn();
+      document.getElementById('total-progress-label').textContent = `クリア済み ${cleared}/${QUESTIONS.length}問`;
       document.getElementById('streak-days').textContent = `${streak}日`;
 
       // ペンギンコーチのひとこと更新
       const coachMsg = document.getElementById('coach-message');
       if (coachMsg) {
-        if (state.answeredIds.size >= QUESTIONS.length) {
+        if (cleared >= QUESTIONS.length) {
           coachMsg.textContent = '全50問コンプリート済！苦手復習と計算特化で650点超えを盤石にしよう！';
         } else if (streak >= 3) {
           coachMsg.textContent = `${streak}日連続の継続、最高だよ！このペースなら650点突破は確実だ！`;
-        } else if (state.answeredIds.size > 0) {
-          coachMsg.textContent = `現在 ${state.answeredIds.size}/50問クリア！今日も10問コツコツ積み上げよう！`;
+        } else if (cleared > 0) {
+          coachMsg.textContent = `現在 ${cleared}/50問クリア！今日も10問コツコツ積み上げよう！`;
         } else {
           coachMsg.textContent = '今日も10問コツコツいこう！650点突破は目前だよ！';
         }
@@ -1861,6 +1994,7 @@
           </div>
         `;
         btn.addEventListener('click', () => {
+          state.userNavigated = true;
           state.activeDay = d;
           startMode('daily');
           showToast(`📅 Day ${d} の10問をセットしました`);
@@ -1927,7 +2061,9 @@
       if (customQueue) {
         state.queue = customQueue;
       } else if (mode === 'daily') {
-        state.queue = QUESTIONS.filter(q => q.day === state.activeDay);
+        state.queue = state.activeDay === AI_DAY
+          ? state.aiQuestions
+          : QUESTIONS.filter(q => q.day === state.activeDay);
       } else if (mode === 'random') {
         const unanswered = shuffleArray(QUESTIONS.filter(q => !state.answeredIds.has(q.id)));
         const answered = shuffleArray(QUESTIONS.filter(q => state.answeredIds.has(q.id)));
@@ -1935,7 +2071,7 @@
       } else if (mode === 'calc') {
         state.queue = QUESTIONS.filter(q => q.isCalc);
       } else if (mode === 'review') {
-        state.queue = QUESTIONS.filter(q => state.reviewIds.has(q.id));
+        state.queue = getReviewQuestions();
         if (state.queue.length === 0) {
           renderDashboard();
           document.getElementById('quiz-view').classList.add('hidden');
@@ -1988,7 +2124,7 @@
       document.getElementById('progress-bar').style.width = `${Math.round((state.currentIndex / total) * 100)}%`;
       document.getElementById('progress-text').textContent = `${state.currentIndex + 1}/${total}`;
 
-      document.getElementById('q-day-badge').textContent = `Day ${q.day}`;
+      document.getElementById('q-day-badge').textContent = q.dayLabel || `Day ${q.day}`;
       document.getElementById('q-category').textContent = q.category;
       document.getElementById('q-subtag').textContent = q.subtag;
       document.getElementById('q-number-tag').textContent = `Q${state.currentIndex + 1} / ${total}`;
@@ -2067,6 +2203,7 @@
       } else {
         state.sessionWrongIds.push(q.id);
         state.reviewIds.add(q.id);
+        state.reviewItems[q.id] = q;
         playSound('wrong');
       }
 
@@ -2150,7 +2287,8 @@
 
       // Dayパック完了時はスタンプを記録
       const stampBadge = document.getElementById('complete-stamp-badge');
-      if (state.mode === 'daily') {
+      const isAiSet = state.mode === 'daily' && state.activeDay === AI_DAY;
+      if (state.mode === 'daily' && !isAiSet) {
         const prev = state.dayStamps[state.activeDay];
         const bestScore = prev ? Math.max(prev.score, state.sessionCorrect) : state.sessionCorrect;
         state.dayStamps[state.activeDay] = { score: bestScore, total };
@@ -2165,8 +2303,9 @@
 
       document.getElementById('complete-score').textContent = `${state.sessionCorrect}/${total}`;
       document.getElementById('complete-rate').textContent = `${score100}点`;
-      document.getElementById('complete-title').textContent = state.mode === 'daily' ? `Day ${state.activeDay} クリア！` : 'セッション完了！';
-      document.getElementById('complete-subtitle').textContent = `連続学習 ${computeStreakDays()}日目・全50問中 ${state.answeredIds.size}問クリア`;
+      document.getElementById('complete-title').textContent = isAiSet ? 'AI日次10問 クリア！'
+        : state.mode === 'daily' ? `Day ${state.activeDay} クリア！` : 'セッション完了！';
+      document.getElementById('complete-subtitle').textContent = `連続学習 ${computeStreakDays()}日目・全50問中 ${countClearedBuiltIn()}問クリア`;
 
       // 結果画面のペンギン表情切替
       const mascotWrap = document.getElementById('complete-mascot-wrap');
@@ -2200,8 +2339,8 @@
 
       const nextDayBtn = document.getElementById('btn-next-day');
       if (state.mode === 'daily') {
-        const nextD = (state.activeDay % 5) + 1;
-        nextDayBtn.textContent = `📅 Day ${nextD} へ進む`;
+        const nextD = isAiSet ? state.todayDay : (state.activeDay % 5) + 1;
+        nextDayBtn.textContent = isAiSet ? `📅 内蔵 Day ${nextD} へ進む` : `📅 Day ${nextD} へ進む`;
         nextDayBtn.dataset.nextDay = nextD;
         nextDayBtn.classList.remove('hidden');
       } else {
@@ -2336,7 +2475,11 @@
      *************************************************************************/
     function initEvents() {
       document.querySelectorAll('.mode-tab').forEach(btn => {
-        btn.addEventListener('click', () => startMode(btn.dataset.mode));
+        btn.addEventListener('click', () => {
+          state.userNavigated = true;
+          if (btn.dataset.mode === 'daily' && state.aiQuestions) state.activeDay = AI_DAY;
+          startMode(btn.dataset.mode);
+        });
       });
 
       const btnSound = document.getElementById('btn-sound');
@@ -2357,6 +2500,7 @@
           showToast('苦手復習から解除しました');
         } else {
           state.reviewIds.add(q.id);
+          state.reviewItems[q.id] = q;
           showToast('★ 苦手復習に登録しました');
         }
         saveStorage();
@@ -2377,7 +2521,7 @@
           state.hintLevel = 1;
           box.classList.remove('hidden');
           document.getElementById('hint-1-area').classList.remove('hidden');
-          document.getElementById('hint-1-text').textContent = '「' + q.hintKeyword.join('」「') + '」';
+          document.getElementById('hint-1-text').textContent = q.hintText || '「' + q.hintKeyword.join('」「') + '」';
           document.getElementById('btn-hint-text').textContent = '🎯 第2段階ヒント：作問者の狙い＆消去法を見る';
           document.getElementById('hint-step-badge').textContent = '1/2';
           renderQuestionText(q, true);
@@ -2400,7 +2544,7 @@
       });
 
       document.getElementById('btn-instant-revenge').addEventListener('click', () => {
-        const wrongQ = QUESTIONS.filter(q => state.sessionWrongIds.includes(q.id));
+        const wrongQ = state.queue.filter(q => state.sessionWrongIds.includes(q.id));
         startMode('review', wrongQ);
       });
 
@@ -2410,7 +2554,10 @@
       });
 
       document.getElementById('btn-retry-mode').addEventListener('click', () => startMode(state.mode));
-      document.getElementById('btn-go-daily').addEventListener('click', () => startMode('daily'));
+      document.getElementById('btn-go-daily').addEventListener('click', () => {
+        if (state.aiQuestions) state.activeDay = AI_DAY;
+        startMode('daily');
+      });
 
       // ボトムシート
       const calcSheet = document.getElementById('calc-sheet-backdrop');
@@ -2517,7 +2664,8 @@
       document.getElementById('btn-scold-cta').addEventListener('click', () => {
         try { localStorage.setItem(STORAGE_KEYS.LAST_SCOLD_DATE, getLocalDateStr()); } catch (e) { }
         scoldModal.classList.add('hidden');
-        state.activeDay = state.todayDay;
+        state.userNavigated = true;
+        state.activeDay = state.aiQuestions ? AI_DAY : state.todayDay;
         startMode('daily');
         showToast('🔥 よく戻ってきた！今日の10問スタート！');
       });
@@ -2534,6 +2682,7 @@
       initEvents();
       startMode('daily');
       checkMissedDayAndScold();
+      loadDailyQuestions();
     });
   </script>
 </body>
