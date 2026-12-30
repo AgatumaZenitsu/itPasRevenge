@@ -270,9 +270,239 @@
       padding: 0 2px;
       border-radius: 3px;
     }
+
+    /* 全画面お叱りパフォーマンス */
+    .scold-stage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      z-index: 9999;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, #dc2626 0%, #7f1d1d 45%, #140303 100%);
+    }
+
+    .scold-rays {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 250vmax;
+      height: 250vmax;
+      margin: -125vmax 0 0 -125vmax;
+      pointer-events: none;
+      background: repeating-conic-gradient(rgba(255, 255, 255, 0.17) 0deg 1.5deg, transparent 1.5deg 8deg);
+      -webkit-mask-image: radial-gradient(circle, transparent 8%, #000 24%);
+      mask-image: radial-gradient(circle, transparent 8%, #000 24%);
+    }
+
+    .scold-body {
+      position: relative;
+      height: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      overflow-y: auto;
+      padding: calc(var(--safe-top) + 10px) calc(env(safe-area-inset-right, 0px) + 14px) calc(var(--safe-bottom) + 12px) calc(env(safe-area-inset-left, 0px) + 14px);
+    }
+
+    .scold-stamp {
+      border: 5px solid #ef4444;
+      border-radius: 16px;
+      background: #fff;
+      color: #dc2626;
+      font-size: 46px;
+      font-weight: 900;
+      line-height: 1;
+      padding: 8px 10px;
+      transform: rotate(-9deg);
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
+    }
+
+    .scold-figure {
+      flex: 1 1 0;
+      min-height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .scold-zoom,
+    .scold-tremble {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .scold-tremble {
+      filter: drop-shadow(0 0 20px rgba(248, 113, 113, 0.85));
+    }
+
+    .scold-penguin-art {
+      width: min(92vw, 460px);
+      max-width: 100%;
+      height: 100%;
+      max-height: 62vh;
+      max-height: 62dvh;
+      object-fit: contain;
+    }
+
+    .scold-play .scold-rays {
+      animation: scoldSpin 40s linear infinite;
+    }
+
+    .scold-play .scold-body {
+      animation: scoldQuake 0.8s linear both;
+    }
+
+    .scold-play .scold-zoom {
+      animation: scoldZoom 0.8s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+    }
+
+    .scold-play .scold-tremble {
+      animation: scoldTremble 0.3s linear 0.8s infinite, scoldGlow 1.4s ease-in-out 0.8s infinite;
+    }
+
+    .scold-play .scold-stamp {
+      animation: scoldStamp 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) 0.85s both;
+    }
+
+    @keyframes scoldSpin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes scoldZoom {
+      0% {
+        transform: scale(0.15);
+        opacity: 0;
+      }
+
+      25% {
+        opacity: 1;
+      }
+
+      65% {
+        transform: scale(1.12);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    @keyframes scoldQuake {
+
+      0%,
+      35%,
+      100% {
+        transform: translate(0, 0);
+      }
+
+      42% {
+        transform: translate(-10px, 7px);
+      }
+
+      50% {
+        transform: translate(10px, -6px);
+      }
+
+      58% {
+        transform: translate(-8px, -5px);
+      }
+
+      66% {
+        transform: translate(8px, 5px);
+      }
+
+      74% {
+        transform: translate(-6px, 3px);
+      }
+
+      82% {
+        transform: translate(5px, -3px);
+      }
+
+      90% {
+        transform: translate(-3px, 1px);
+      }
+    }
+
+    @keyframes scoldTremble {
+
+      0%,
+      100% {
+        transform: translate(0, 0) rotate(0deg);
+      }
+
+      25% {
+        transform: translate(-2px, 1px) rotate(-0.7deg);
+      }
+
+      75% {
+        transform: translate(2px, -1px) rotate(0.7deg);
+      }
+    }
+
+    @keyframes scoldGlow {
+
+      0%,
+      100% {
+        filter: drop-shadow(0 0 12px rgba(248, 113, 113, 0.7));
+      }
+
+      50% {
+        filter: drop-shadow(0 0 34px rgba(255, 40, 40, 1));
+      }
+    }
+
+    @keyframes scoldStamp {
+      from {
+        transform: scale(3) rotate(-24deg);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1) rotate(-9deg);
+        opacity: 1;
+      }
+    }
+
+    @keyframes scoldFade {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .scold-play .scold-rays,
+      .scold-play .scold-zoom,
+      .scold-play .scold-tremble,
+      .scold-play .scold-stamp {
+        animation: none;
+      }
+
+      .scold-play .scold-body {
+        animation: scoldFade 0.8s ease both;
+      }
+    }
+
+    .scold-stage:not(.hidden) {
+      display: block;
+    }
   </style>
   <script>
-    // <img onerror> ???????????????
+    // <img onerror> より先に定義しておくフォールバック関数
     function getNormalPenguinSvg(sizeClass = 'w-10 h-10') {
       return `
         <svg viewBox="0 0 120 120" class="${sizeClass}" xmlns="http://www.w3.org/2000/svg" aria-label="ITパスリペンギン">
@@ -343,7 +573,7 @@
       imgEl.outerHTML = type === 'angry' ? getAngryPenguinSvg(sizeClass) : getNormalPenguinSvg(sizeClass);
     };
 
-    // onerror???????????????
+    // onerrorを取りこぼした画像の保険
     window.addEventListener('DOMContentLoaded', () => {
       document.querySelectorAll('img[onerror*="handlePenguinImgError"]').forEach(img => {
         if (img.complete && img.naturalWidth === 0 && img.onerror) img.onerror();
@@ -855,42 +1085,52 @@
       </div>
     </div>
 
-    <!-- モーダル：サボり検知＆怒りペンギンお叱りモーダル -->
-    <div id="scold-modal-backdrop"
-      class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-      <div
-        class="w-full max-w-[380px] bg-white rounded-3xl border-4 border-rose-500 p-5 text-center shadow-2xl space-y-4 animate-pop relative overflow-hidden">
-        <!-- 💢 バッジ -->
-        <div
-          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-100 border border-rose-300 text-rose-700 text-xs font-black">
-          <span>💢</span><span id="scold-days-badge">1日サボり検知！</span>
-        </div>
-
-        <!-- 震える怒りペンギン＋赤いオーラ -->
-        <div class="relative w-32 h-32 mx-auto my-1">
-          <div id="scold-avatar-wrap"
-            class="w-32 h-32 rounded-full bg-gradient-to-br from-rose-100 to-orange-100 border-4 border-rose-500 flex items-center justify-center overflow-hidden animate-aura animate-angry">
-            <img id="scold-penguin-img" src="./penguin_angry.png" alt="怒るITパスリペンギン" class="w-full h-full object-cover"
-              onerror="window.handlePenguinImgError(this, 'angry', 'w-28 h-28')">
+    <!-- モーダル：サボり検知＆怒りペンギンお叱り（全画面パフォーマンス） -->
+    <div id="scold-modal-backdrop" class="scold-stage hidden" role="alertdialog" aria-modal="true"
+      aria-labelledby="scold-title" aria-describedby="scold-message">
+      <div class="scold-rays" aria-hidden="true"></div>
+      <div class="scold-body">
+        <div class="flex items-start justify-between gap-2 shrink-0">
+          <div class="space-y-2 min-w-0">
+            <div
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white text-rose-700 text-xs font-black shadow-lg">
+              <span>💢</span><span id="scold-days-badge">1日サボり検知！</span>
+            </div>
+            <!-- テスト表示の時だけ出すセリフ切替 -->
+            <div id="scold-demo-switch" class="hidden flex gap-1.5">
+              <button type="button" data-scold-days="1"
+                class="min-h-[40px] px-3 rounded-full border border-white/60 text-white text-xs font-black aria-pressed:bg-amber-300 aria-pressed:text-slate-900">1日</button>
+              <button type="button" data-scold-days="2"
+                class="min-h-[40px] px-3 rounded-full border border-white/60 text-white text-xs font-black aria-pressed:bg-amber-300 aria-pressed:text-slate-900">2日</button>
+              <button type="button" data-scold-days="3"
+                class="min-h-[40px] px-3 rounded-full border border-white/60 text-white text-xs font-black aria-pressed:bg-amber-300 aria-pressed:text-slate-900">3日以上</button>
+            </div>
           </div>
-          <span class="absolute -top-1 -right-1 text-3xl drop-shadow">💢</span>
+          <div class="scold-stamp shrink-0 mr-1">喝!!</div>
         </div>
 
-        <div class="space-y-2">
-          <h2 id="scold-title" class="text-xl font-black text-rose-600 leading-tight">コラァ！！サボったでしょ！！</h2>
-          <p id="scold-message"
-            class="text-sm font-extrabold text-slate-700 leading-relaxed bg-rose-50 border border-rose-200 rounded-2xl p-3.5 text-left">
-          </p>
+        <div class="scold-figure">
+          <div class="scold-zoom">
+            <div class="scold-tremble">
+              <img id="scold-penguin-img" src="./penguin_angry.png" alt="怒るITパスリペンギン" class="scold-penguin-art"
+                onerror="window.handlePenguinImgError(this, 'angry', 'scold-penguin-art')">
+            </div>
+          </div>
         </div>
 
-        <div class="space-y-2.5 pt-1">
-          <button id="btn-scold-cta" type="button"
-            class="w-full min-h-[54px] rounded-2xl font-black text-sm duo-btn duo-orange flex items-center justify-center gap-1.5">
-            <span>ごめんなさい！今すぐ今日の10問をやる🔥</span>
-          </button>
+        <div class="shrink-0 bg-white rounded-2xl border-4 border-rose-500 px-3.5 py-2.5 shadow-2xl">
+          <h2 id="scold-title" class="text-lg font-black text-rose-600 leading-tight text-center">コラァ！！サボったでしょ！！</h2>
+          <p id="scold-message" class="mt-1 text-[13px] font-extrabold text-slate-700 leading-relaxed"></p>
+        </div>
+
+        <div class="shrink-0 pt-1">
           <button id="btn-scold-later" type="button"
-            class="w-full py-2 text-xs font-bold text-slate-400 hover:text-slate-600 transition">
+            class="w-full min-h-[44px] text-xs font-bold text-rose-200">
             あとでやる（ペンギンがジッと見てます…）
+          </button>
+          <button id="btn-scold-cta" type="button"
+            class="w-full min-h-[58px] rounded-2xl font-black text-base duo-btn duo-orange">
+            ごめんなさい、今すぐ解きます！
           </button>
         </div>
       </div>
@@ -1972,7 +2212,10 @@
         const Ctx = window.AudioContext || window.webkitAudioContext;
         if (Ctx) audioCtx = new Ctx();
       }
-      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      if (audioCtx && audioCtx.state === 'suspended') {
+        const resumed = audioCtx.resume();
+        if (resumed) resumed.catch(() => { });
+      }
       return audioCtx;
     }
 
@@ -2005,13 +2248,43 @@
           playTone(175, now + 0.11, 0.20, 'sawtooth', 0.09);
         } else if (kind === 'complete') {
           [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, now + i * 0.08, 0.24, 'triangle', 0.15));
-        } else if (kind === 'scold') {
-          // 厳しい警告音→やる気スイッチ音
-          playTone(220, now, 0.12, 'sawtooth', 0.11);
-          playTone(196, now + 0.13, 0.15, 'sawtooth', 0.11);
-          playTone(523.25, now + 0.30, 0.12, 'triangle', 0.14);
-          playTone(659.25, now + 0.40, 0.22, 'triangle', 0.16);
         }
+      } catch (e) { }
+    }
+
+    // 「ドーン」＋ゴング。自動再生がブロックされた場合は鳴らさない（後から遅れて鳴るのも防ぐ）
+    function playScoldSound() {
+      if (!state.soundOn) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const requestedAt = Date.now();
+        const ring = () => {
+          if (!state.soundOn || Date.now() - requestedAt > 500) return;
+          try {
+            const now = ctx.currentTime;
+            const hit = (from, to, start, dur, type, vol) => {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = type;
+              osc.frequency.setValueAtTime(from, start);
+              osc.frequency.exponentialRampToValueAtTime(to, start + dur);
+              gain.gain.setValueAtTime(vol, start);
+              gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(start);
+              osc.stop(start + dur);
+            };
+            hit(160, 40, now, 0.55, 'sine', 0.4);      // ドーン
+            hit(196, 190, now, 0.9, 'triangle', 0.14); // ゴングの余韻
+            hit(277, 270, now, 0.7, 'sine', 0.1);
+            hit(523, 500, now, 0.4, 'sine', 0.06);
+            hit(320, 90, now + 0.85, 0.22, 'square', 0.1); // 喝!!スタンプ
+          } catch (e) { }
+        };
+        if (ctx.state === 'running') ring();
+        else ctx.resume().then(ring).catch(() => { });
       } catch (e) { }
     }
 
@@ -2036,8 +2309,34 @@
         msg.textContent = `${daysMissed}日ぶり！？ペンギンコーチ、本気で怒ってます💢 でも戻ってきてくれて偉い！まずは1問だけ解いて勘を取り戻そう！`;
       }
 
-      document.getElementById('scold-modal-backdrop').classList.remove('hidden');
-      playSound('scold');
+      const stage = document.getElementById('scold-modal-backdrop');
+      stage.dataset.demo = String(isDemo);
+      document.getElementById('scold-demo-switch').classList.toggle('hidden', !isDemo);
+      stage.querySelectorAll('[data-scold-days]').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(Number(btn.dataset.scoldDays) === Math.min(daysMissed, 3)));
+      });
+
+      // クラスを付け直してアニメーションを最初から再生
+      stage.classList.remove('hidden', 'scold-play');
+      void stage.offsetWidth;
+      stage.classList.add('scold-play');
+      document.documentElement.style.overflow = 'hidden';
+
+      playScoldSound();
+      try {
+        if (navigator.vibrate) navigator.vibrate([150, 60, 220]);
+      } catch (e) { }
+    }
+
+    function closeScoldModal() {
+      const stage = document.getElementById('scold-modal-backdrop');
+      stage.classList.add('hidden');
+      stage.classList.remove('scold-play');
+      document.documentElement.style.overflow = '';
+      // テスト表示では「今日は表示済み」にしない
+      if (stage.dataset.demo !== 'true') {
+        try { localStorage.setItem(STORAGE_KEYS.LAST_SCOLD_DATE, getLocalDateStr()); } catch (e) { }
+      }
     }
 
     function checkMissedDayAndScold() {
@@ -2800,7 +3099,6 @@
       });
 
       // 怒りペンギンお叱りモーダル＆テストボタン
-      const scoldModal = document.getElementById('scold-modal-backdrop');
       document.getElementById('btn-angry-demo').addEventListener('click', () => openScoldModal(1, true));
       document.getElementById('btn-demo-scold-1').addEventListener('click', () => {
         pwaModal.classList.add('hidden');
@@ -2810,13 +3108,16 @@
         pwaModal.classList.add('hidden');
         openScoldModal(3, true);
       });
+      document.querySelectorAll('[data-scold-days]').forEach(btn => {
+        btn.addEventListener('click', () => openScoldModal(Number(btn.dataset.scoldDays), true));
+      });
 
       document.getElementById('btn-scold-cta').addEventListener('click', () => {
-        try { localStorage.setItem(STORAGE_KEYS.LAST_SCOLD_DATE, getLocalDateStr()); } catch (e) { }
-        scoldModal.classList.add('hidden');
+        closeScoldModal();
         state.userNavigated = true;
         state.activeDay = state.aiQuestions ? AI_DAY : state.todayDay;
         startMode('daily');
+        window.scrollTo({ top: 0 });
         showToast('🔥 よく戻ってきた！今日の10問スタート！');
       });
 
@@ -2827,8 +3128,7 @@
       packModal.addEventListener('click', e => { if (e.target === packModal) packModal.classList.add('hidden'); });
 
       document.getElementById('btn-scold-later').addEventListener('click', () => {
-        try { localStorage.setItem(STORAGE_KEYS.LAST_SCOLD_DATE, getLocalDateStr()); } catch (e) { }
-        scoldModal.classList.add('hidden');
+        closeScoldModal();
         showToast('🐧 ペンギンがジッと見てます…');
       });
     }
