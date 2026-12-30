@@ -1,0 +1,48 @@
+name: Generate Next 5-Day Pack (50 Questions)
+
+on:
+  schedule:
+    # 毎週日曜 20:00 UTC = 日本時間 毎週月曜 朝 5:00
+    - cron: '0 20 * * 0'
+  # GitHub画面からいつでも手動生成可能
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate-pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install --upgrade google-genai pydantic
+
+      - name: Generate 5-day pack (50 questions)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # 必要に応じて変更可（例: gemini-3.5-flash-lite）
+          # GEMINI_MODEL: gemini-3.5-flash-lite
+        run: python scripts/generate_5day_pack.py
+
+      - name: Commit and push next 5-day pack
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/next_5days.json data/history_topics.json
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: generate next 5-day pack ($(TZ=Asia/Tokyo date +%Y-%m-%d))"
+            git pull --rebase
+            git push
+          fi
