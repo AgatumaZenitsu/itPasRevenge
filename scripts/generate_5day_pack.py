@@ -17,8 +17,21 @@ HISTORY_JSON = ROOT / "data" / "history_topics.json"
 OPTIONAL_PDF = ROOT / "syllabus_ip_ver6_5.pdf"
 
 JST = timezone(timedelta(hours=9))
-MODEL_ID = os.environ.get("GEMINI_MODEL", "gemini-helium")
 MAX_HISTORY = 500
+REQUEST_TIMEOUT_MS = 150_000  # 150秒（google-genai SDKはミリ秒指定）
+
+# 環境変数 GEMINI_MODEL で上書き可能（カンマ区切りで複数指定も可）
+DEFAULT_MODELS = [
+    "gemini-helium",
+    "gemini-3.8-flash",
+    "gemini-3.5-flash-lite",
+]
+env_models = os.environ.get("GEMINI_MODEL", "").strip()
+MODEL_CANDIDATES = (
+    [m.strip() for m in env_models.split(",") if m.strip()]
+    if env_models
+    else DEFAULT_MODELS
+)
 
 DAY_THEMES = [
     (1, "ストラテジ・法務・標準化（取適法、情報流通プラットフォーム対処法、景品表示法、労働/取引関連、ISO/JIS 7大規格など）"),
@@ -99,6 +112,23 @@ def get_next_pack_number() -> int:
         return 2
 
 
+def is_auth_error(err: Exception) -> bool:
+    msg = str(err).upper()
+    return "API_KEY_INVALID" in msg or "401 UNAUTHENTICATED" in msg or "403 PERMISSION_DENIED" in msg
+
+
+def is_transient_error(err: Exception) -> bool:
+    msg = str(err).upper()
+    keywords = (
+        "503", "UNAVAILABLE",
+        "429", "RESOURCE_EXHAUSTED",
+        "500", "INTERNAL",
+        "504", "DEADLINE_EXCEEDED",
+        "TIMEOUT", "TIMED OUT", "CONNECTION",
+    )
+    return any(k in msg for k in keywords)
+
+
 def shuffle_question(q: QuestionItem) -> dict:
     paired = list(enumerate(q.options))
     random.shuffle(paired)
@@ -131,7 +161,7 @@ def generate_one_day(
     avoid_tags: list[str],
     pack_id: str,
     today_str: str,
-) -> list[dict]:
+) -> tuple[list[dict], str]:
     avoid_block = (
         "\n".join(f"- {t}" for t in avoid_tags[-200:])
         if avoid_tags
@@ -169,50 +199,69 @@ def generate_one_day(
     contents: list | str = [pdf_part, prompt] if pdf_part is not None else prompt
     last_err: Exception | None = None
 
-    for attempt in range(2):
-        try:
-            response = client.models.generate_content(
-                model=MODEL_ID,
-                contents=contents,
-                config=types.GenerateContentConfig(
-                    response_mime_type="application/json",
-                    response_schema=DayQuizSet,
-                    thinking_config=types.ThinkingConfig(thinking_level="MEDIUM"),
-                    max_output_tokens=16384,
-                    temperature=0.75,
-                ),
-            )
-            quiz_set = (
-                response.parsed
-                if isinstance(response.parsed, DayQuizSet)
-                else DayQuizSet.model_validate_json(response.text)
-            )
+    for model_id in MODEL_CANDIDATES:
+        # 503/429時は1回だけ15秒待って再試行し、それでもダメなら次のモデルへ退避
+        max_attempts = 2
+        for attempt in range(max_attempts):
+            started = time.monotonic()
+            try:
+                print(f"Day {day}: trying {model_id} (attempt {attempt + 1}/{max_attempts})...")
+                response = client.models.generate_content(
+                    model=model_id,
+                    contents=contents,
+                    config=types.GenerateContentConfig(
+                        response_mime_type="application/json",
+                        response_schema=DayQuizSet,
+                        thinking_config=types.ThinkingConfig(thinking_level="MEDIUM"),
+                        max_output_tokens=16384,
+                    ),
+                )
+                quiz_set = (
+                    response.parsed
+                    if isinstance(response.parsed, DayQuizSet)
+                    else DayQuizSet.model_validate_json(response.text)
+                )
 
-            validated: list[dict] = []
-            for idx, q in enumerate(quiz_set.questions, start=1):
-                if (
-                    len(q.options) != 4
-                    or len(q.optionMeanings) != 4
-                    or not (0 <= q.correctIndex <= 3)
-                ):
-                    raise ValueError(f"Day{day} Q{idx}: 選択肢形式エラー")
-                if len(q.hints) < 2:
-                    q.hints = (q.hints + ["選択肢の定義を1つずつ比べてみましょう"])[:2]
-                item = shuffle_question(q)
-                item["id"] = f"{pack_id}_d{day}_{idx:02d}"
-                item["day"] = day
-                validated.append(item)
+                validated: list[dict] = []
+                for idx, q in enumerate(quiz_set.questions, start=1):
+                    if (
+                        len(q.options) != 4
+                        or len(q.optionMeanings) != 4
+                        or not (0 <= q.correctIndex <= 3)
+                    ):
+                        raise ValueError(f"Day{day} Q{idx}: 選択肢形式エラー")
+                    if len(q.hints) < 2:
+                        q.hints = (q.hints + ["選択肢の定義を1つずつ比べてみましょう"])[:2]
+                    item = shuffle_question(q)
+                    item["id"] = f"{pack_id}_d{day}_{idx:02d}"
+                    item["day"] = day
+                    validated.append(item)
 
-            if len(validated) != 10:
-                raise ValueError(f"Day{day}: 生成数が10問ではありません（{len(validated)}問）")
-            return validated
-        except Exception as err:
-            last_err = err
-            print(f"Day {day} attempt {attempt + 1} failed: {err}")
-            if attempt == 0:
-                time.sleep(8)
+                if len(validated) != 10:
+                    raise ValueError(f"Day{day}: 生成数が10問ではありません（{len(validated)}問）")
 
-    raise RuntimeError(f"Day {day} generation failed") from last_err
+                elapsed = time.monotonic() - started
+                print(f"Day {day}: OK with {model_id} ({elapsed:.1f}s)")
+                return validated, model_id
+
+            except Exception as err:
+                last_err = err
+                elapsed = time.monotonic() - started
+                print(f"Day {day} [{model_id}] attempt {attempt + 1} failed ({elapsed:.1f}s): {err}")
+
+                if is_auth_error(err):
+                    raise
+
+                # 一時エラー(503/429等)なら同じモデルで1回だけ待機リトライ、それ以外はすぐ次のモデルへ
+                if attempt + 1 < max_attempts and is_transient_error(err):
+                    wait_sec = 15
+                    print(f"Waiting {wait_sec}s before retry...")
+                    time.sleep(wait_sec)
+                else:
+                    print(f"Switching to next fallback model for Day {day}...")
+                    break
+
+    raise RuntimeError(f"Day {day} generation failed across all models: {MODEL_CANDIDATES}") from last_err
 
 
 def main() -> None:
@@ -232,12 +281,13 @@ def main() -> None:
         )
         print(f"PDF attached: {OPTIONAL_PDF.name}")
 
-    client = genai.Client()
+    client = genai.Client(http_options=types.HttpOptions(timeout=REQUEST_TIMEOUT_MS))
     all_questions: list[dict] = []
+    used_models: list[str] = []
 
     for day, theme in DAY_THEMES:
         print(f"Generating Day {day}/5...")
-        day_qs = generate_one_day(
+        day_qs, used_model = generate_one_day(
             client=client,
             pdf_part=pdf_part,
             day=day,
@@ -247,19 +297,21 @@ def main() -> None:
             today_str=today_str,
         )
         all_questions.extend(day_qs)
+        if used_model not in used_models:
+            used_models.append(used_model)
         for q in day_qs:
             if q["topicTag"] not in avoid_tags:
                 avoid_tags.append(q["topicTag"])
             history.append({"date": today_str, "topicTag": q["topicTag"], "packId": pack_id})
         if day < 5:
-            time.sleep(4)
+            time.sleep(5)
 
     payload = {
         "packId": pack_id,
         "packNumber": pack_number,
         "date": today_str,
         "generatedAt": now_jst.isoformat(timespec="seconds"),
-        "model": MODEL_ID,
+        "model": ", ".join(used_models),
         "syllabusVersion": "6.5",
         "questions": all_questions,
     }
@@ -270,7 +322,10 @@ def main() -> None:
         encoding="utf-8",
     )
     save_history(history)
-    print(f"Saved {len(all_questions)} questions -> {OUTPUT_JSON} ({pack_id}, #{pack_number})")
+    print(
+        f"Saved {len(all_questions)} questions -> {OUTPUT_JSON} "
+        f"({pack_id}, #{pack_number}, models={used_models})"
+    )
 
 
 if __name__ == "__main__":
