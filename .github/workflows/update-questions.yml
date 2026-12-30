@@ -1,0 +1,47 @@
+name: Update Daily IT Passport Questions
+
+on:
+  schedule:
+    # 毎日 21:00 UTC = 日本時間 朝 6:00
+    - cron: '0 21 * * *'
+  # GitHub画面から手動でテスト実行可能
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install --upgrade google-genai pydantic
+
+      - name: Generate daily questions
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # 必要に応じて変更可（例: gemini-3.5-flash-lite）
+          # GEMINI_MODEL: gemini-3.5-flash-lite
+        run: python scripts/generate_questions.py
+
+      - name: Commit and push updated JSON
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add daily_questions.json data/history_topics.json
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: update daily questions ($(TZ=Asia/Tokyo date +%Y-%m-%d))"
+            git push
+          fi
