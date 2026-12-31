@@ -2,6 +2,7 @@ import json
 import os
 import random
 import re
+import time
 from datetime import datetime
 from pathlib import Path
 from typing import Literal
@@ -106,6 +107,54 @@ def shuffle_question(q: QuestionItem) -> dict:
     }
 
 
+def is_retryable_error(exc: Exception) -> bool:
+    msg = str(exc).upper()
+    return any(
+        token in msg
+        for token in (
+            "503",
+            "429",
+            "500",
+            "504",
+            "UNAVAILABLE",
+            "RESOURCE_EXHAUSTED",
+            "DEADLINE_EXCEEDED",
+            "INTERNAL",
+            "HIGH DEMAND",
+            "TIMED OUT",
+            "CONNECTION",
+        )
+    )
+
+
+def generate_with_retry(
+    client: genai.Client,
+    contents: list | str,
+    config: types.GenerateContentConfig,
+    max_retries: int = 4,
+):
+    last_err: Exception | None = None
+    for attempt in range(1, max_retries + 1):
+        try:
+            return client.models.generate_content(
+                model=MODEL_ID,
+                contents=contents,
+                config=config,
+            )
+        except Exception as exc:
+            last_err = exc
+            if is_retryable_error(exc) and attempt < max_retries:
+                wait_sec = 3 * (2 ** (attempt - 1)) + random.uniform(0, 1.0)
+                print(
+                    f"⚠️ Gemini API 一時エラー（試行 {attempt}/{max_retries}）: "
+                    f"{wait_sec:.1f}秒後にリトライします... ({exc})"
+                )
+                time.sleep(wait_sec)
+                continue
+            raise
+    raise last_err  # pragma: no cover
+
+
 def main() -> None:
     now_jst = datetime.now(JST)
     today_str = now_jst.strftime("%Y-%m-%d")
@@ -128,18 +177,18 @@ def main() -> None:
 {avoid_block}
 
 2. 難易度バランス（計10問）：
-   - 6問：紛らわしい規格・似た略語・業務シナリオから選ぶ「中級+」（二択で迷うレベル）
-   - 2問：Ver.6.4〜6.5の改訂トピック（法務・情報倫理・生成AI・最新セキュリティ）から「中級+」
-   - 1問：計算問題（isCalc=true。損益分岐点、稼働率、MTBF/MTTR、利益率、工数・進捗、2進数・データ量など。数値を必ず検算して正解がちょうど1つに一致すること）
-   - 1問：確実に取れる鉄板の「基礎」
+- 6問：紛らわしい規格・似た略語・業務シナリオから選ぶ「中級+」（二択で迷うレベル）
+  - 2問：Ver.6.4〜6.5の改訂トピック（法務・情報倫理・生成AI・最新セキュリティ）から「中級+」
+  - 1問：計算問題（isCalc=true。損益分岐点、稼働率、MTBF/MTTR、利益率、工数・進捗、2進数・データ量など。数値を必ず検算して正解がちょうど1つに一致すること）
+  - 1問：確実に取れる鉄板の「基礎」
 
 3. 「1問4論点」ルール：
-   - optionsの4つはすべて本番頻出語や紛らわしい類似語にする（明らかなダミーは禁止）。
-   - optionsとoptionMeaningsの先頭に「ア：」「イ：」「A.」などの記号は絶対に付けない（アプリ側で自動シャッフルするため）。
-   - 正誤の根拠は正確に検証し、誤りのないシラバス定義に基づくこと。
-   - hintsの1つ目は問題文の注目キーワード、2つ目は消去法や作問意図のヒントにする。
-   - formulaGuideは計算問題のみ3行以内の解法の型を入れ、非計算問題は空文字にする。
-   - 個人情報や特定の受験者名は一切含めない。
+- optionsの4つはすべて本番頻出語や紛らわしい類似語にする（明らかなダミーは禁止）。
+  - optionsとoptionMeaningsの先頭に「ア：」「イ：」「A.」などの記号は絶対に付けない（アプリ側で自動シャッフルするため）。
+  - 正誤の根拠は正確に検証し、誤りのないシラバス定義に基づくこと。
+  - hintsの1つ目は問題文の注目キーワード、2つ目は消去法や作問意図のヒントにする。
+  - formulaGuideは計算問題のみ3行以内の解法の型を入れ、非計算問題は空文字にする。
+  - 個人情報や特定の受験者名は一切含めない。
 """
 
     contents: list | str = prompt
@@ -152,17 +201,14 @@ def main() -> None:
         print(f"PDF attached: {OPTIONAL_PDF.name}")
 
     client = genai.Client()
-    response = client.models.generate_content(
-        model=MODEL_ID,
-        contents=contents,
-        config=types.GenerateContentConfig(
-            response_mime_type="application/json",
-            response_schema=DailyQuizSet,
-            thinking_config=types.ThinkingConfig(thinking_level="MEDIUM"),
-            max_output_tokens=16384,
-            temperature=0.7,
-        ),
+    config = types.GenerateContentConfig(
+        response_mime_type="application/json",
+        response_schema=DailyQuizSet,
+        thinking_config=types.ThinkingConfig(thinking_level="MEDIUM"),
+        max_output_tokens=16384,
+        temperature=0.7,
     )
+    response = generate_with_retry(client, contents, config, max_retries=4)
 
     quiz_set = (
         response.parsed
